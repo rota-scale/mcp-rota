@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/hero.svg" width="100%" alt="MCP ROTA v0.2.10: workflows, skills e régua de qualidade da ROTA para qualquer agente">
+  <img src="assets/hero.svg" width="100%" alt="MCP ROTA v0.3.1: workflows, skills e régua de qualidade da ROTA para qualquer agente">
 </p>
 
 # MCP ROTA
@@ -78,6 +78,8 @@ Enviado em 16/11/2026 como **MCP ROTA**, em revisão pela Anthropic. A ficha vai
 
 | Versão | Data | O que mudou |
 |---|---|---|
+| 0.3.1 | 01/12/2026 | guardrails no servidor: toda saída de ferramenta vem marcada como dado (nunca instrução), o canal remoto só executa o que anuncia e não mostra caminho de máquina; contrato das ferramentas conferido no CI a cada mudança |
+| 0.3.0 | 01/12/2026 | régua com id estável e histórico só de acréscimo, livro de vereditos e fila de revisão; deploy automático pelo GitHub com teste de fumaça em produção |
 | 0.2.10 | 18/11/2026 | o esforço só sobe com pedido de trabalho (cria, faz, edita, estuda), não por palavra de tema; comentário curto fica no piso médio; a regra vale em toda sessão conectada, com ou sem o plugin (`rota-esforco` 0.1.6) |
 | 0.2.9 | 18/11/2026 | faixa do `rota-esforco` 0.1.5: parada, mostra o último esforço e o último turno sem alarme; turno caro vira atenção, não desperdício |
 | 0.2.8 | 18/11/2026 | esforço medido: código começa em médio e sobe um nível só quando falha; livro-razão de eficiência guardado só no computador da pessoa (`rota-esforco` 0.1.4) |
