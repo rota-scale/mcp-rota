@@ -59,7 +59,7 @@ Todas são só leitura e vêm marcadas com `readOnlyHint` e título.
 | `rota_buscar` · `rota_prompt` | busca no acervo e prompts aprovados |
 | `rota_capacidades` · `rota_projetos` · `rota_conectores` | ferramentas do time com data de checagem, projetos ativos e conectores |
 
-`rota_veredito`, que grava o veredito literal no projeto, roda só no MCP local do time. Gravar pelo servidor está no plano da v0.3.
+`rota_veredito`, que grava o veredito literal, roda hoje no MCP local do time. A versão pelo conector está pronta e entra na próxima versão: grava com o autor tirado do login (nunca de um argumento), só para o time, numa caixa só de acréscimo, com limite por hora, e o veredito só vira regra depois da revisão diária. Assinante e token sem pessoa não gravam.
 
 ## Login e segurança
 
@@ -78,6 +78,7 @@ Enviado em 16/11/2026 como **MCP ROTA**, em revisão pela Anthropic. A ficha vai
 
 | Versão | Data | O que mudou |
 |---|---|---|
+| próxima | em preparação | `rota_veredito` pelo conector, com o autor do login e revisão antes de virar regra |
 | 0.3.1 | 01/12/2026 | guardrails no servidor: toda saída de ferramenta vem marcada como dado (nunca instrução), o canal remoto só executa o que anuncia e não mostra caminho de máquina; contrato das ferramentas conferido no CI a cada mudança |
 | 0.3.0 | 01/12/2026 | régua com id estável e histórico só de acréscimo, livro de vereditos e fila de revisão; deploy automático pelo GitHub com teste de fumaça em produção |
 | 0.2.10 | 18/11/2026 | o esforço só sobe com pedido de trabalho (cria, faz, edita, estuda), não por palavra de tema; comentário curto fica no piso médio; a regra vale em toda sessão conectada, com ou sem o plugin (`rota-esforco` 0.1.6) |
