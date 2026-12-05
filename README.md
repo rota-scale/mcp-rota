@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/hero.svg" width="100%" alt="MCP ROTA v0.2.3: workflows, skills e régua de qualidade da ROTA para qualquer agente">
+  <img src="assets/hero.svg" width="100%" alt="MCP ROTA v0.3.1: workflows, skills e régua de qualidade da ROTA para qualquer agente">
 </p>
 
 # MCP ROTA
@@ -9,7 +9,7 @@ O MCP ROTA reúne os workflows, as skills e a régua de qualidade da [ROTA](http
 - **Contrato de início:** cada sessão começa com as regras que valem para aquele projeto e tarefa, em cerca de 3 mil tokens, sem reler arquivos.
 - **Régua com origem:** toda regra traz um nível de verificabilidade. V3 é veredito literal, V2 é medida. Regra viva é padrão observado, não lei.
 - **Casos reais:** só entra o que foi aprovado, com a frase literal de quem aprovou.
-- **Esforço por tarefa:** uma tabela de roteamento diz quanto raciocínio cada tipo de trabalho pede. Piso médio; trabalho criativo de régua alta fica em high.
+- **Esforço por tarefa:** uma tabela de roteamento diz quanto raciocínio cada tipo de trabalho pede. Piso médio; código começa em médio e sobe só quando falha; trabalho criativo de régua alta e risco (segurança, apagar, dinheiro, produção) ficam em high. Tema citado sem pedido de trabalho não sobe o esforço.
 - **Três portas, um contrato:** a CLI `rota`, o servidor MCP e as skills leem os mesmos dados.
 
 ## Conectar (time ROTA)
@@ -44,11 +44,11 @@ O MCP ROTA, com a tabela completa e os workflows, abre só para quem tem acesso 
 
 ## Ferramentas
 
-Todas são só leitura e vêm marcadas com `readOnlyHint` e título.
+As ferramentas de consulta são só leitura e vêm marcadas com `readOnlyHint` e título. A única que grava é `rota_veredito`, que só aparece para o time (abaixo da tabela).
 
 | Ferramenta | O que devolve |
 |---|---|
-| `rota_inicio` | com projeto e tarefa, o contrato de início: regras confirmadas (V2+) das áreas da tarefa, sem duplicata, skills, progresso, últimos vereditos, o que já foi reprovado e o esforço sugerido. Sem parâmetros, o briefing geral |
+| `rota_inicio` | com projeto e tarefa, o contrato de início: regras confirmadas (V2+) das áreas da tarefa, sem duplicata, skills, progresso, últimos vereditos, o que já foi reprovado, o esforço sugerido e, quando a tarefa tem conector próprio (3D, por exemplo), o conector com estado e como conferir. Sem parâmetros, o briefing geral |
 | `rota_regua` | régua por área, filtrada por estado e etapa (`secao`), compacta e paginada |
 | `rota_rotear` | esforço e modelo sugeridos para uma mensagem ou tarefa, com o motivo e a fonte |
 | `rota_caso` | casos aprovados: veredito literal, o que funcionou e as etapas |
@@ -59,7 +59,7 @@ Todas são só leitura e vêm marcadas com `readOnlyHint` e título.
 | `rota_buscar` · `rota_prompt` | busca no acervo e prompts aprovados |
 | `rota_capacidades` · `rota_projetos` · `rota_conectores` | ferramentas do time com data de checagem, projetos ativos e conectores |
 
-`rota_veredito`, que grava o veredito literal no projeto, roda só no MCP local do time. Gravar pelo servidor está no plano da v0.3.
+`rota_veredito` grava o veredito literal e, desde 02/12/2026, também roda pelo conector para o time. O autor vem do login (nunca de um argumento), a linha entra numa caixa só de acréscimo, com limite por hora e sem duplicar a mesma frase no mesmo dia, e o veredito só vira regra depois da revisão diária. Vem marcada como escrita não destrutiva (`readOnlyHint: false`, `destructiveHint: false`). Assinante e token sem pessoa não veem nem executam a ferramenta.
 
 ## Login e segurança
 
@@ -78,6 +78,16 @@ Enviado em 16/11/2026 como **MCP ROTA**, em revisão pela Anthropic. A ficha vai
 
 | Versão | Data | O que mudou |
 |---|---|---|
+| no ar, sem número novo | 02/12/2026 | `rota_veredito` pelo conector para o time, com o autor do login, caixa só de acréscimo e revisão antes de virar regra; o servidor segue em 0.3.1 |
+| 0.3.1 | 01/12/2026 | guardrails no servidor: toda saída de ferramenta vem marcada como dado (nunca instrução), o canal remoto só executa o que anuncia e não mostra caminho de máquina; contrato das ferramentas conferido no CI a cada mudança |
+| 0.3.0 | 01/12/2026 | régua com id estável e histórico só de acréscimo, livro de vereditos e fila de revisão; deploy automático pelo GitHub com teste de fumaça em produção |
+| 0.2.10 | 18/11/2026 | o esforço só sobe com pedido de trabalho (cria, faz, edita, estuda), não por palavra de tema; comentário curto fica no piso médio; a regra vale em toda sessão conectada, com ou sem o plugin (`rota-esforco` 0.1.6) |
+| 0.2.9 | 18/11/2026 | faixa do `rota-esforco` 0.1.5: parada, mostra o último esforço e o último turno sem alarme; turno caro vira atenção, não desperdício |
+| 0.2.8 | 18/11/2026 | esforço medido: código começa em médio e sobe um nível só quando falha; livro-razão de eficiência guardado só no computador da pessoa (`rota-esforco` 0.1.4) |
+| 0.2.7 | 18/11/2026 | categoria `risco-alto` (segurança, segredo, apagar, dinheiro, produção) em high no mínimo; segunda reprovação seguida sobe para xhigh; teto público de 2 rodadas (`rota-esforco` 0.1.3) |
+| 0.2.6 | 17/11/2026 | categoria `pergunta`: dúvida sem pedido de trabalho fica em esforço médio |
+| 0.2.5 | 17/11/2026 | fundo animado do `rota-esforco` no tamanho da faixa, em SVG compacto e com texto alternativo |
+| 0.2.4 | 17/11/2026 | a tabela pública de roteamento traz só categoria, esforço, padrões e motivo genérico; entra o plugin público `rota-esforco` |
 | 0.2.3 | 17/11/2026 | `rota_rotear` e a tabela de roteamento de esforço (pública em `https://mcp.rotasaas.com/roteamento.json`); o contrato de início traz o esforço sugerido |
 | 0.2.2 | 16/11/2026 | respostas 58% menores (JSON compacto, resumo por padrão, paginação), erros que dizem como corrigir, OAuth só com login de pessoa |
 | 0.2.1 | 16/11/2026 | descrições das ferramentas dentro da política do Diretório; títulos e páginas públicas |
