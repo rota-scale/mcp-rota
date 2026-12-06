@@ -59,7 +59,7 @@ As ferramentas de consulta são só leitura e vêm marcadas com `readOnlyHint` e
 | `rota_buscar` · `rota_prompt` | busca no acervo e prompts aprovados |
 | `rota_capacidades` · `rota_projetos` · `rota_conectores` | ferramentas do time com data de checagem, projetos ativos e conectores |
 
-`rota_veredito` grava o veredito literal e, desde 02/12/2026, também roda pelo conector para o time. O autor vem do login (nunca de um argumento), a linha entra numa caixa só de acréscimo, com limite por hora e sem duplicar a mesma frase no mesmo dia, e o veredito só vira regra depois da revisão diária. Vem marcada como escrita não destrutiva (`readOnlyHint: false`, `destructiveHint: false`). Assinante e token sem pessoa não veem nem executam a ferramenta.
+`rota_veredito` grava o veredito literal e roda pelo conector para o time. Ficou fora do ar de 02 a 06/12/2026, porque a migração do banco não tinha sido aplicada, e voltou em 06/12/2026. Hoje a página de saúde confere o banco e a migração roda no merge. O autor vem do login (nunca de um argumento), a linha entra numa caixa só de acréscimo, com limite por hora e sem duplicar a mesma frase no mesmo dia, e o veredito só vira regra depois da revisão diária. Vem marcada como escrita não destrutiva (`readOnlyHint: false`, `destructiveHint: false`). Assinante e token sem pessoa não veem nem executam a ferramenta.
 
 ## Login e segurança
 
@@ -78,7 +78,7 @@ Enviado em 16/11/2026 como **MCP ROTA**, em revisão pela Anthropic. A ficha vai
 
 | Versão | Data | O que mudou |
 |---|---|---|
-| no ar, sem número novo | 02/12/2026 | `rota_veredito` pelo conector para o time, com o autor do login, caixa só de acréscimo e revisão antes de virar regra; o servidor segue em 0.3.1 |
+| 0.4.0 | 06/12/2026 | `/saude` passa a conferir o banco (503 com o arquivo pendente) e a migração do conector roda no merge; `rota_veredito` pelo conector, fora do ar de 02 a 06/12 por migração não aplicada, volta em 06/12 |
 | 0.3.1 | 01/12/2026 | guardrails no servidor: toda saída de ferramenta vem marcada como dado (nunca instrução), o canal remoto só executa o que anuncia e não mostra caminho de máquina; contrato das ferramentas conferido no CI a cada mudança |
 | 0.3.0 | 01/12/2026 | régua com id estável e histórico só de acréscimo, livro de vereditos e fila de revisão; deploy automático pelo GitHub com teste de fumaça em produção |
 | 0.2.10 | 18/11/2026 | o esforço só sobe com pedido de trabalho (cria, faz, edita, estuda), não por palavra de tema; comentário curto fica no piso médio; a regra vale em toda sessão conectada, com ou sem o plugin (`rota-esforco` 0.1.6) |
