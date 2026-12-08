@@ -61,6 +61,8 @@ As ferramentas de consulta são só leitura e vêm marcadas com `readOnlyHint` e
 
 `rota_veredito` grava o veredito literal e roda pelo conector para o time. Ficou fora do ar de 02 a 06/12/2026, porque a migração do banco não tinha sido aplicada, e voltou em 06/12/2026; hoje a página de saúde confere o banco e a migração roda no merge. O autor vem do login (nunca de um argumento), a linha entra numa caixa só de acréscimo, com limite por hora e sem duplicar a mesma frase no mesmo dia, e o veredito só vira regra depois da revisão diária. Desde a 0.4.0 aceita, opcionais, a etapa do trabalho e o tamanho da mostra, e a classificação do veredito roda depois da resposta. Quando uma sessão grava com o login de uma pessoa, o campo opcional `agente` registra qual agente escreveu o texto; `agente` nulo ou vazio conta como sem agente, e o autor continua vindo do login. Vem marcada como escrita não destrutiva (`readOnlyHint: false`, `destructiveHint: false`). Assinante e token sem pessoa não veem nem executam a ferramenta.
 
+O canal interno do time tem mais cinco ferramentas, que não aparecem para assinantes: consentimento de dados (só leitura), pacote e portão de prompt de imagem (não geram nada), pedido de geração pela Higgsfield (confere perfil, workspace, pessoa e custo, e não gera nem aprova), e papers que sustentam a régua e as decisões. Nenhuma delas gera mídia.
+
 ## Login e segurança
 
 - **OAuth 2.1 com PKCE:** só contas Google do domínio da ROTA entram, e o token vale só para este servidor.
