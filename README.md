@@ -12,6 +12,15 @@ O MCP ROTA reúne os workflows, as skills e a régua de qualidade da [ROTA](http
 - **Esforço por tarefa:** uma tabela de roteamento diz quanto raciocínio cada tipo de trabalho pede. Piso médio; código começa em médio e sobe só quando falha; trabalho criativo de régua alta e risco (segurança, apagar, dinheiro, produção) ficam em high. Tema citado sem pedido de trabalho não sobe o esforço.
 - **Três portas, um contrato:** a CLI `rota`, o servidor MCP e as skills leem os mesmos dados.
 
+## Estado em 08/12/2026
+
+| O quê | Como está |
+|---|---|
+| Servidor | versão 0.4.0, no ar em `https://mcp.rotasaas.com/mcp` ([saúde](https://mcp.rotasaas.com/saude)) |
+| Plugin `rota` | 0.4.0 |
+| Plugin `rota-esforco` | 0.1.6 |
+| Diretório de conectores do Claude | enviado em 16/11/2026, em revisão |
+
 ## Conectar (time ROTA)
 
 1. Claude > **Settings > Connectors > Add > Custom connector**.
@@ -78,6 +87,7 @@ Enviado em 16/11/2026 como **MCP ROTA**, em revisão pela Anthropic. A ficha vai
 
 | Versão | Data | O que mudou |
 |---|---|---|
+| sem número novo | 07 e 08/12/2026 | `rota_veredito` aceita o campo opcional `agente`; ajustes no canal interno do time |
 | 0.4.0 | 06/12/2026 | `/saude` confere o esquema do banco e responde 503 com o que falta; a migração do banco roda sozinha no merge e o deploy só passa com a saúde em dia; `rota_veredito` nunca devolve erro cru (diz que nada foi gravado e onde gravar), aceita etapa e tamanho da mostra opcionais e é classificado (tom e área) depois de responder, sem atrasar quem grava |
 | sem número novo | 02 a 06/12/2026 | `rota_veredito` pelo conector para o time esteve fora do ar nestes dias porque a migração do banco não tinha sido aplicada; voltou em 06/12/2026 com a 0.4.0 |
 | 0.3.1 | 01/12/2026 | guardrails no servidor: toda saída de ferramenta vem marcada como dado (nunca instrução), o canal remoto só executa o que anuncia e não mostra caminho de máquina; contrato das ferramentas conferido no CI a cada mudança |
