@@ -12,7 +12,7 @@ O MCP ROTA reúne os workflows, as skills e a régua de qualidade da [ROTA](http
 - **Esforço por tarefa:** uma tabela de roteamento diz quanto raciocínio cada tipo de trabalho pede. Piso médio; código começa em médio e sobe só quando falha; trabalho criativo de régua alta e risco (segurança, apagar, dinheiro, produção) ficam em high. Tema citado sem pedido de trabalho não sobe o esforço.
 - **Três portas, um contrato:** a CLI `rota`, o servidor MCP e as skills leem os mesmos dados.
 
-## Estado em 08/12/2026
+## Estado em 11/12/2026
 
 | O quê | Como está |
 |---|---|
@@ -20,6 +20,7 @@ O MCP ROTA reúne os workflows, as skills e a régua de qualidade da [ROTA](http
 | Plugin `rota` | 0.4.0 |
 | Plugin `rota-esforco` | 0.1.6 |
 | Diretório de conectores do Claude | enviado em 16/11/2026, em revisão |
+| Próximo deploy | `rota_inicio` com `pedido` e régua por pessoa, já na main do servidor e ainda sem número novo (ver Versões) |
 
 ## Conectar (time ROTA)
 
@@ -33,7 +34,7 @@ No Claude Code:
 claude mcp add --transport http rota https://mcp.rotasaas.com/mcp
 ```
 
-Primeira chamada de toda sessão: `rota_inicio` com o projeto e a tarefa (ex.: `projeto: 016`, `tarefa: motion`).
+Primeira chamada de toda sessão: `rota_inicio` com o projeto e a tarefa (ex.: `projeto: 016`, `tarefa: motion`). A partir do próximo deploy, também com `pedido`, o pedido nas palavras de quem trabalha.
 
 **Plugin opcional para o Claude Code**, que mostra o ícone da ROTA em cada chamada:
 
@@ -87,6 +88,7 @@ Enviado em 16/11/2026 como **MCP ROTA**, em revisão pela Anthropic. A ficha vai
 
 | Versão | Data | O que mudou |
 |---|---|---|
+| próximo deploy, sem número novo | 11/12/2026 | `rota_inicio` aceita `pedido` (o texto de quem trabalha) e diz qual workflow do catálogo atende e com que confiança, sem chamada de modelo; com `pessoa`, traz a régua daquela pessoa, sem hierarquia de decisão criativa; nova tarefa `social`; a descrição de cada ferramenta aponta para `rota_inicio` como ponto de partida, para a sessão começar pelo contrato em qualquer cliente |
 | sem número novo | 07 e 08/12/2026 | `rota_veredito` aceita o campo opcional `agente`; ajustes no canal interno do time |
 | 0.4.0 | 06/12/2026 | `/saude` confere o esquema do banco e responde 503 com o que falta; a migração do banco roda sozinha no merge e o deploy só passa com a saúde em dia; `rota_veredito` nunca devolve erro cru (diz que nada foi gravado e onde gravar), aceita etapa e tamanho da mostra opcionais e é classificado (tom e área) depois de responder, sem atrasar quem grava |
 | sem número novo | 02 a 06/12/2026 | `rota_veredito` pelo conector para o time esteve fora do ar nestes dias porque a migração do banco não tinha sido aplicada; voltou em 06/12/2026 com a 0.4.0 |
