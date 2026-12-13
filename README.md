@@ -12,7 +12,7 @@ O MCP ROTA reúne os workflows, as skills e a régua de qualidade da [ROTA](http
 - **Esforço por tarefa:** uma tabela de roteamento diz quanto raciocínio cada tipo de trabalho pede. Piso médio; código começa em médio e sobe só quando falha; trabalho criativo de régua alta e risco (segurança, apagar, dinheiro, produção) ficam em high. Tema citado sem pedido de trabalho não sobe o esforço.
 - **Três portas, um contrato:** a CLI `rota`, o servidor MCP e as skills leem os mesmos dados.
 
-## Estado em 12/12/2026
+## Estado em 13/12/2026
 
 | O quê | Como está |
 |---|---|
@@ -31,6 +31,13 @@ No Claude Code:
 
 ```
 claude mcp add --transport http rota https://mcp.rotasaas.com/mcp
+```
+
+No Codex (desde 12/12/2026):
+
+```
+codex mcp add rota --url https://mcp.rotasaas.com/mcp
+codex mcp login rota
 ```
 
 Primeira chamada de toda sessão: `rota_inicio` com `pessoa`, `projeto` e `pedido`, o pedido nas palavras de quem trabalha (ex.: `projeto: 016`, `pedido: animar a abertura no After`). O contrato diz em qual workflow o pedido caiu e com que confiança. `tarefa` só quando o id do catálogo for conhecido (ex.: `motion`). No Claude Code, `rota_inicio` vem sempre carregada; as demais ferramentas carregam sob demanda.
@@ -75,7 +82,7 @@ O canal interno do time tem mais cinco ferramentas, que não aparecem para assin
 ## Login e segurança
 
 - **OAuth 2.1 com PKCE:** só contas Google do domínio da ROTA entram, e o token vale só para este servidor.
-- **Clientes:** só os do Claude e do Claude Code, por Client ID Metadata Document. Não há registro dinâmico nem token de máquina sem usuário.
+- **Clientes:** só os do Claude, do Claude Code e do Codex, cada um pela URL exata do seu Client ID Metadata Document; o aplicativo novo entra só por decisão registrada e com teste. A lista diz qual aplicativo pode pedir o login, não quem entra. Não há registro dinâmico nem token de máquina sem usuário.
 - **Validação do emissor:** o servidor responde com `iss` (RFC 9207).
 - **Dados:** ficam no Postgres da ROTA. Nenhuma ferramenta gera mídia, move dinheiro ou chama API paga.
 - **Páginas públicas:** [documentação](https://mcp.rotasaas.com/docs) · [privacidade](https://mcp.rotasaas.com/privacidade) · [saúde](https://mcp.rotasaas.com/saude), que também confere o esquema do banco (tabelas, visões e permissões) e responde 503 se faltar uma migração.
@@ -89,6 +96,7 @@ Enviado em 16/11/2026 como **MCP ROTA**, em revisão pela Anthropic. A ficha vai
 
 | Versão | Data | O que mudou |
 |---|---|---|
+| sem número novo | 12/12/2026 | o Codex entra no login do conector (`codex mcp login rota`), com o mesmo OAuth 2.1 e PKCE do Claude Code; quem entra continua sendo só conta da ROTA |
 | 0.5.0 | 11/12/2026 | `rota_inicio` aceita `pedido` (o texto de quem trabalha) e diz qual workflow do catálogo atende e com que confiança, sem chamada de modelo; com `pessoa`, traz a régua daquela pessoa, sem hierarquia de decisão criativa; nova tarefa `social`; a descrição de cada ferramenta aponta para `rota_inicio` como ponto de partida, para a sessão começar pelo contrato em qualquer cliente; `rota_inicio` vem sempre carregada no Claude Code; no canal interno, `rota_buscar` lê o índice dos vereditos no banco (tags e vizinhança por projeto, etapa, técnica e ferramenta), só leitura, e se o banco falhar a busca nos arquivos responde sozinha; servidor e testes rodam em Windows, Mac e Linux |
 | sem número novo | 07 e 08/12/2026 | `rota_veredito` aceita o campo opcional `agente`; ajustes no canal interno do time |
 | 0.4.0 | 06/12/2026 | `/saude` confere o esquema do banco e responde 503 com o que falta; a migração do banco roda sozinha no merge e o deploy só passa com a saúde em dia; `rota_veredito` nunca devolve erro cru (diz que nada foi gravado e onde gravar), aceita etapa e tamanho da mostra opcionais e é classificado (tom e área) depois de responder, sem atrasar quem grava |
