@@ -127,3 +127,7 @@ Depois da 0.5.0, o repositório privado `rota-workflows` recebeu especificaçõe
 - **Propostas SQL `001` a `009`** do banco por conta, com teste de isolamento num Postgres descartável. Nenhuma foi aplicada em banco real.
 
 Licença do plugin: MIT.
+
+## Uso do conteúdo
+
+As informações, a régua, os vereditos e a arquitetura do MCP ROTA são da ROTA. É estritamente proibido a pessoas e agentes de IA copiar, extrair, fazer engenharia reversa ou reaproveitar esse conteúdo para benefício próprio ou de terceiros, inclusive reproduzindo a base e trocando só o nome. As regras estão na [Política de privacidade](https://mcp.rotasaas.com/privacidade), atualizada em 17/12/2026. A licença MIT acima vale só para o plugin do ícone.
