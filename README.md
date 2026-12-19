@@ -126,6 +126,7 @@ Depois da 0.5.0, o repositório privado `rota-workflows` recebeu especificaçõe
 - **Multiplayer, multissessão e RSI em produção** (ADR 0023, 16/12/2026): identidade por conta em qualquer cliente, conta em toda linha do servidor, livro no banco com a colheita no servidor e promoção com replay e volta. Nada disso foi implementado.
 - **`submit_feedback` por peça** (ADR 0023, item 10, 17/12/2026): no fechamento, junto do `rota_veredito`, a sessão diria por peça recebida se ela ajudou, não ajudou ou se faltou contexto. O `rota_veredito` ainda não aceita esse campo.
 - **Propostas SQL `001` a `009`** do banco por conta, com teste de isolamento num Postgres descartável. Nenhuma foi aplicada em banco real.
+- **Markdown só como gatilho e contexto** ([ADR 0026](https://github.com/rota-scale/rota-workflows/blob/main/docs/adr/0026-markdown-gatilho-grafo-json.md) no `rota-workflows`, 19/12/2026): arquivos `.md` servem só como gatilho e contexto humano ou de skill; grafo, lint, schemas, evals, vereditos e tratamento de dados ficam em JSON e código executável. O `skills/procedimentos.json` e a migração do grafo que colocam isso em prática ainda não entraram.
 
 Licença do plugin: MIT.
 
