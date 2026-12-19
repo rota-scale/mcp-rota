@@ -12,7 +12,7 @@ O MCP ROTA reúne os workflows, as skills e a régua de qualidade da [ROTA](http
 - **Esforço por tarefa:** uma tabela de roteamento diz quanto raciocínio cada tipo de trabalho pede. Piso médio; código começa em médio e sobe só quando falha; trabalho criativo de régua alta e risco (segurança, apagar, dinheiro, produção) ficam em high. Tema citado sem pedido de trabalho não sobe o esforço.
 - **Três portas, um contrato:** a CLI `rota`, o servidor MCP e as skills leem os mesmos dados.
 
-## Estado em 17/12/2026
+## Estado em 18/12/2026
 
 | O quê | Como está |
 |---|---|
@@ -72,7 +72,7 @@ As ferramentas de consulta são só leitura e vêm marcadas com `readOnlyHint` e
 | `rota_skills` | catálogo de skills resumido, ou o `SKILL.md` de uma |
 | `rota_biblioteca` | motions aprovados, resumidos por padrão; o id traz a ficha inteira |
 | `rota_referencias` | imagens de referência: contagem por grupo, ou 30 por página com `tema` |
-| `rota_buscar` · `rota_prompt` | busca no acervo e prompts aprovados. No canal interno do time, uma pergunta inteira em `rota_buscar` devolve também o índice dos vereditos: as tags que a pergunta acende, vereditos e regras por palavra e tag, e o que os cerca a um passo (projeto, etapa, técnica, ferramenta). Busca por vetor ainda não está ligada |
+| `rota_buscar` · `rota_prompt` | busca no acervo e prompts aprovados. No canal interno do time, uma pergunta inteira em `rota_buscar` devolve também o índice dos vereditos: as tags que a pergunta acende, vereditos e regras por palavra e tag, e o que os cerca a um passo (projeto, etapa, técnica, ferramenta). Desde 17/12/2026, com login de pessoa, a busca também acha por sentido (vetor da pergunta, junto da palavra e da tag); se a busca por sentido falhar, volta sozinha à busca por palavra |
 | `rota_capacidades` · `rota_projetos` · `rota_conectores` | ferramentas do time com data de checagem, projetos ativos e conectores |
 
 `rota_veredito` grava o veredito literal e roda pelo conector para o time. Ficou fora do ar de 02 a 06/12/2026, porque a migração do banco não tinha sido aplicada, e voltou em 06/12/2026; hoje a página de saúde confere o banco e a migração roda no merge. O autor vem do login (nunca de um argumento), a linha entra numa caixa só de acréscimo, com limite por hora e sem duplicar a mesma frase no mesmo dia, e o veredito só vira regra depois da revisão diária. Desde a 0.4.0 aceita, opcionais, a etapa do trabalho ("animação" e "animation" valem como `motion`) e o tamanho da mostra, e a classificação do veredito roda depois da resposta. Quando uma sessão grava com o login de uma pessoa, o campo opcional `agente` registra qual agente escreveu o texto; `agente` nulo ou vazio conta como sem agente, e o autor continua vindo do login. Vem marcada como escrita não destrutiva (`readOnlyHint: false`, `destructiveHint: false`). Assinante e token sem pessoa não veem nem executam a ferramenta.
@@ -82,7 +82,7 @@ O canal interno do time tem mais cinco ferramentas, que não aparecem para assin
 ## Login e segurança
 
 - **OAuth 2.1 com PKCE:** só contas Google do domínio da ROTA entram, e o token vale só para este servidor.
-- **Clientes:** só os do Claude, do Claude Code e do Codex, cada um pela URL exata do seu Client ID Metadata Document; o aplicativo novo entra só por decisão registrada e com teste. A lista diz qual aplicativo pode pedir o login, não quem entra. Não há registro dinâmico nem token de máquina sem usuário.
+- **Clientes:** só os do Claude, do Claude Code, do Codex e, desde 17/12/2026, do ChatGPT, cada um pela URL exata do seu Client ID Metadata Document; o aplicativo novo entra só por decisão registrada e com teste. A lista diz qual aplicativo pode pedir o login, não quem entra. Não há registro dinâmico nem token de máquina sem usuário.
 - **Validação do emissor:** o servidor responde com `iss` (RFC 9207).
 - **Dados:** ficam no Postgres da ROTA. Nenhuma ferramenta gera mídia, move dinheiro ou chama API paga.
 - **Páginas públicas:** [documentação](https://mcp.rotasaas.com/docs) · [privacidade](https://mcp.rotasaas.com/privacidade) · [saúde](https://mcp.rotasaas.com/saude), que também confere o esquema do banco (tabelas, visões e permissões) e responde 503 se faltar uma migração.
@@ -96,6 +96,7 @@ Enviado em 16/11/2026 como **MCP ROTA**, em revisão pela Anthropic. A ficha vai
 
 | Versão | Data | O que mudou |
 |---|---|---|
+| sem número novo | 17/12/2026 | o ChatGPT entra na lista de aplicativos do login, pelo documento oficial dele e com o mesmo OAuth 2.1; quem entra continua sendo só conta da ROTA; no canal interno, `rota_buscar` acha por sentido além de palavra e tag; `rota_veredito` passa a considerar a área ao detectar reenvio, e a mesma frase no mesmo dia em áreas diferentes não é mais tratada como duplicada |
 | sem número novo | 16/12/2026 | `rota_veredito` aceita "animação" e "animation" como etapa e grava como `motion`; etapa fora da lista segue recusada antes de gravar |
 | sem número novo | 12/12/2026 | o Codex entra no login do conector (`codex mcp login rota`), com o mesmo OAuth 2.1 e PKCE do Claude Code; quem entra continua sendo só conta da ROTA |
 | 0.5.0 | 11/12/2026 | `rota_inicio` aceita `pedido` (o texto de quem trabalha) e diz qual workflow do catálogo atende e com que confiança, sem chamada de modelo; com `pessoa`, traz a régua daquela pessoa, sem hierarquia de decisão criativa; nova tarefa `social`; a descrição de cada ferramenta aponta para `rota_inicio` como ponto de partida, para a sessão começar pelo contrato em qualquer cliente; `rota_inicio` vem sempre carregada no Claude Code; no canal interno, `rota_buscar` lê o índice dos vereditos no banco (tags e vizinhança por projeto, etapa, técnica e ferramenta), só leitura, e se o banco falhar a busca nos arquivos responde sozinha; servidor e testes rodam em Windows, Mac e Linux |
