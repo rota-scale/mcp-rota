@@ -1,23 +1,26 @@
 <p align="center">
-  <img src="assets/hero.svg" width="100%" alt="MCP ROTA v0.5.0: workflows, skills e régua de qualidade da ROTA para qualquer agente">
+  <img src="assets/hero.svg" width="100%" alt="MCP ROTA v0.6.0: workflows, skills e régua de qualidade da ROTA para qualquer agente">
 </p>
 
 # MCP ROTA
 
-O MCP ROTA reúne os workflows, as skills e a régua de qualidade da [ROTA](https://rotasaas.com) num contrato só, que Claude, Codex e qualquer agente MCP conseguem ler.
+O MCP ROTA é um especialista em factories que monetizam creators e editores em massa: valida formatos, do vídeo curto ao longo, e ajusta complexidade e acabamento à expertise de quem usa. Ele reúne os workflows, as skills e a régua de qualidade da [ROTA](https://rotasaas.com) num contrato só, que Claude, Codex e qualquer agente MCP conseguem ler.
 
 - **Contrato de início:** cada sessão começa com as regras que valem para aquele projeto e tarefa, em cerca de 3 mil tokens, sem reler arquivos.
 - **Régua com origem:** toda regra traz um nível de verificabilidade. V3 é veredito literal, V2 é medida. Regra viva é padrão observado, não lei.
 - **Casos reais:** só entra o que foi aprovado, com a frase literal de quem aprovou.
 - **Esforço por tarefa:** uma tabela de roteamento diz quanto raciocínio cada tipo de trabalho pede. Piso médio; código começa em médio e sobe só quando falha; trabalho criativo de régua alta e risco (segurança, apagar, dinheiro, produção) ficam em high. Tema citado sem pedido de trabalho não sobe o esforço.
+- **Dois harness ligados:** o de cada pessoa, em que a palavra dela vale na hora, e o multiplayer, em que só vira padrão para todos o que se repete entre pessoas diferentes, com consentimento e sem identificar ninguém.
 - **Três portas, um contrato:** a CLI `rota`, o servidor MCP e as skills leem os mesmos dados.
 
-## Estado em 20/12/2026
+## Estado em 23/12/2026
 
 | O quê | Como está |
 |---|---|
-| Servidor | versão 0.5.0, de 11/12/2026, no ar em `https://mcp.rotasaas.com/mcp` ([saúde](https://mcp.rotasaas.com/saude)) |
-| Banco | migrações em dia, conferidas pela página de saúde em 20/12/2026 |
+| Servidor | versão 0.6.0, de 23/12/2026, no ar em `https://mcp.rotasaas.com/mcp` ([saúde](https://mcp.rotasaas.com/saude)) |
+| Banco | migrações em dia, conferidas pela página de saúde em 23/12/2026 |
+| Canal da equipe | 22 ferramentas, com login |
+| Canal comercial | servidor próprio e fechado; ainda não abriu ao público |
 | Plugin `rota` | 0.4.0 |
 | Plugin `rota-esforco` | 0.1.6 |
 | Diretório de conectores do Claude | enviado em 16/11/2026, em revisão |
@@ -61,7 +64,7 @@ O MCP ROTA, com a tabela completa e os workflows, abre só para quem tem acesso 
 
 ## Ferramentas
 
-As ferramentas de consulta são só leitura e vêm marcadas com `readOnlyHint` e título. A única que grava é `rota_veredito`, que só aparece para o time (abaixo da tabela).
+As ferramentas de consulta são só leitura e vêm marcadas com `readOnlyHint` e título. As que gravam são `rota_veredito` e, desde a 0.6.0, `rota_memoria`; as duas só aparecem para o time (abaixo da tabela).
 
 | Ferramenta | O que devolve |
 |---|---|
@@ -78,7 +81,11 @@ As ferramentas de consulta são só leitura e vêm marcadas com `readOnlyHint` e
 
 `rota_veredito` grava o veredito literal e roda pelo conector para o time. Ficou fora do ar de 02 a 06/12/2026, porque a migração do banco não tinha sido aplicada, e voltou em 06/12/2026; hoje a página de saúde confere o banco e a migração roda no merge. O autor vem do login (nunca de um argumento), a linha entra numa caixa só de acréscimo, com limite por hora e sem duplicar a mesma frase no mesmo dia, e o veredito só vira regra depois da revisão diária. Desde a 0.4.0 aceita, opcionais, a etapa do trabalho ("animação" e "animation" valem como `motion`) e o tamanho da mostra, e a classificação do veredito roda depois da resposta. Quando uma sessão grava com o login de uma pessoa, o campo opcional `agente` registra qual agente escreveu o texto; `agente` nulo ou vazio conta como sem agente, e o autor continua vindo do login. Vem marcada como escrita não destrutiva (`readOnlyHint: false`, `destructiveHint: false`). Desde 20/12/2026, a etapa segue o vocabulário de etapas do time: o nome falado vira o nome canônico e, quando a etapa não existe, o erro sugere as parecidas; o limite por hora é contado por conta, na mesma transação da gravação. Assinante e token sem pessoa não veem nem executam a ferramenta.
 
-O canal interno do time tem mais cinco ferramentas, que não aparecem para assinantes: consentimento de dados (só leitura), pacote e portão de prompt de imagem (não geram nada), pedido de geração pela Higgsfield (confere perfil, workspace, pessoa e custo, e não gera nem aprova), e papers que sustentam a régua e as decisões. Nenhuma delas gera mídia.
+Desde a 0.6.0, `rota_inicio` e `rota_regua` trazem `sua_palavra`: o que a pessoa do login já disse sobre o pedido, primeiro o que trata do assunto e depois o mais recente. O projeto pode ser dito como a pessoa fala ("Projeto 001", "#001", "reel 016"). Pedido de legenda leva as regras de legenda, pedido de trilha as de trilha; `rota_regua` com uma seção que mora em outra área diz onde ela está. Argumento com nome errado volta com aviso e a lista do que a ferramenta aceita. O `rota_veredito` aceita `feedback` por item entregue (`ajudou:` ou `nao_ajudou:` com o id).
+
+`rota_memoria` é a memória compartilhada no servidor: um fato durável gravado num computador é lido no outro. Escopo pessoal (padrão), projeto ou equipe; só quem gravou muda ou apaga; recusa segredo, e-mail e caminho de computador.
+
+O canal interno do time tem mais seis ferramentas, que não aparecem para assinantes: consentimento de dados (só leitura), pacote e portão de prompt de imagem (não geram nada), pedido de geração pela Higgsfield (confere perfil, workspace, pessoa e custo, e não gera nem aprova), papers que sustentam a régua e as decisões, e `rota_tecnica`, o registro de técnicas com o que deu certo, o que evitar e a margem de acerto. Nenhuma delas gera mídia.
 
 ## Login e segurança
 
@@ -99,6 +106,7 @@ Enviado em 16/11/2026 como **MCP ROTA**, em revisão pela Anthropic. A ficha vai
 
 | Versão | Data | O que mudou |
 |---|---|---|
+| 0.6.0 | 23/12/2026 | o MCP ROTA passa a se apresentar como especialista em factories que monetizam creators e editores em massa; `rota_memoria`, memória compartilhada que vale em qualquer computador; `sua_palavra` em `rota_inicio` e `rota_regua`, com fila automática de triagem dos vereditos, sem leitura manual; o contrato traz as regras do que foi pedido; projeto dito como a pessoa fala; `rota_veredito` aceita `feedback` por item; argumento com nome ou tipo errado volta com aviso; canal comercial com servidor próprio e fechado, 6 ferramentas e lista de permissão |
 | sem número novo | 20/12/2026 | segurança do login: autorização, consentimento e token só atendem aplicativo da lista, quem sai da lista de contas não renova token, conta de fora volta para a página de entrada com mensagem fixa, e as páginas saem com CSP e HSTS; protocolo: `initialize` só devolve revisão suportada do MCP, resultados com `resultType` e cache declarado no `tools/list` (revisão 2026-07-28), lote JSON-RPC igual em todos os canais; `rota_veredito`: etapa pelo vocabulário do time, com sugestão no erro, e limite por hora contado por conta de forma atômica; a migração `008` do grafo está aplicada e a página de saúde confere |
 | sem número novo | 17/12/2026 | o ChatGPT entra na lista de aplicativos do login, pelo documento oficial dele e com o mesmo OAuth 2.1; quem entra continua sendo só conta da ROTA; no canal interno, `rota_buscar` acha por sentido além de palavra e tag; `rota_veredito` passa a considerar a área ao detectar reenvio, e a mesma frase no mesmo dia em áreas diferentes não é mais tratada como duplicada |
 | sem número novo | 16/12/2026 | `rota_veredito` aceita "animação" e "animation" como etapa e grava como `motion`; etapa fora da lista segue recusada antes de gravar |
@@ -125,14 +133,16 @@ O acervo, as skills e a CLI ficam no repositório privado do time, `rota-scale/r
 
 ## O que está especificado, mas ainda não implementado
 
-Depois da 0.5.0, o repositório privado `rota-workflows` recebeu especificações que ainda não estão no servidor:
+Estado em 23/12/2026, depois da 0.6.0. Entraram no servidor a fila automática de triagem dos vereditos, a memória compartilhada, o `feedback` por item no `rota_veredito` e o contrato que escolhe as regras pelo pedido. Seguem fora do ar:
 
-- **Multiplayer, multissessão e RSI em produção** (ADR 0023, 16/12/2026): identidade por conta em qualquer cliente, conta em toda linha do servidor, livro no banco com a colheita no servidor e promoção com replay e volta. Nada disso foi implementado.
-- **`submit_feedback` por peça** (ADR 0023, item 10, 17/12/2026): no fechamento, junto do `rota_veredito`, a sessão diria por peça recebida se ela ajudou, não ajudou ou se faltou contexto. O `rota_veredito` ainda não aceita esse campo.
+- **Canal comercial aberto ao público** (23/12/2026): o servidor do assinante existe, separado e fechado, com 6 ferramentas (`rota_inicio`, `rota_regua`, `rota_buscar`, `rota_templates`, `rota_skills`, `rota_rotear`) e só o que está na lista de permissão. O perfil de edição do primeiro uso (`rota_perfil`) está pronto no `rota-workflows` e ainda não foi ligado. Abrir é decisão da ROTA.
+
+- **Multiplayer, multissessão e RSI em produção** (ADR 0023, 16/12/2026): identidade por conta em qualquer cliente, conta em toda linha do servidor, livro no banco com a colheita no servidor e promoção com replay e volta. Na 0.6.0 entrou a parte da fila automática de triagem; o resto não foi implementado.
+- **`submit_feedback` por peça** (ADR 0023, item 10, 17/12/2026): no fechamento, junto do `rota_veredito`, a sessão diria por peça recebida se ela ajudou, não ajudou ou se faltou contexto. Na 0.6.0 o `rota_veredito` ganhou o campo `feedback`, por id do item; o fechamento por peça recebida ainda não existe.
 - **Propostas SQL `001` a `009`** do banco por conta, com teste de isolamento num Postgres descartável. Nenhuma foi aplicada em banco real.
 - **Markdown só como gatilho e contexto** ([ADR 0026](https://github.com/rota-scale/rota-workflows/blob/main/docs/adr/0026-markdown-gatilho-grafo-json.md) no `rota-workflows`, 19/12/2026): arquivos `.md` servem só como gatilho e contexto humano ou de skill; grafo, lint, schemas, evals, vereditos e tratamento de dados ficam em JSON e código executável. O `skills/procedimentos.json` e a migração `008` do grafo que colocam isso em prática já entraram no `rota-workflows` e, em 20/12/2026, a `008` está aplicada em produção ([PR #294](https://github.com/rota-scale/rota-workflows/pull/294)). Depois entraram também a idempotência do veredito local, o rastro tipado opcional (`correlacao`, `skill`, `skill_versao` e `commit`), o `pipefail` no smoke de produção e o registro do milestone futuro de escala em `regua/milestones.json` (`escala-eda-broker`, [PR #296](https://github.com/rota-scale/rota-workflows/pull/296)).
 - **Revisão diária na nuvem** (ADR 0027, parte 1, 19/12/2026): a revisão diária dos vereditos passaria a rodar por GitHub Actions, sem depender de um computador ligado, com o merge ainda feito por uma pessoa. O fluxo entrou no `rota-workflows`, mas ainda não teve rodada concluída.
-- **Contrato de início modular** (20/12/2026): o contrato passaria a levar em conta o perfil do projeto ao escolher as regras. Está pronto em PR no `rota-workflows` e espera decisão; não está no servidor.
+- **Contrato de início modular** (20/12/2026): o contrato passaria a levar em conta o perfil do projeto ao escolher as regras. Entrou na 0.6.0: o contrato traz o perfil lido do pedido e a chance de cada regra servir.
 
 Licença do plugin: MIT.
 
