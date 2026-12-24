@@ -1,0 +1,17 @@
+name: Melhoria
+description: Uma ideia para o conector, os plugins ou a documentação
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problema
+    attributes:
+      label: Que problema isso resolve, e para quem
+    validations:
+      required: true
+  - type: textarea
+    id: pronto
+    attributes:
+      label: Como saber que ficou pronto
+      description: Uma ou duas condições que dá para conferir.
+    validations:
+      required: true

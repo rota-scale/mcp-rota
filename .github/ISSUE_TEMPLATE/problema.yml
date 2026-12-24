@@ -1,0 +1,31 @@
+name: Problema
+description: Algo no conector, em um plugin ou nesta página não funciona
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Esta issue é pública. Não cole senha, token, e-mail nem conteúdo de cliente.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Onde
+      options: [Conector MCP, Plugin rota, Plugin rota-esforco, Documentação]
+    validations:
+      required: true
+  - type: textarea
+    id: relato
+    attributes:
+      label: O que aconteceu e o que você esperava
+    validations:
+      required: true
+  - type: textarea
+    id: passos
+    attributes:
+      label: Como repetir
+    validations:
+      required: true
+  - type: input
+    id: versao
+    attributes:
+      label: Aplicativo e versão
+      placeholder: Claude Code 2.1, macOS

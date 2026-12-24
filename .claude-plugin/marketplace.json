@@ -1,5 +1,6 @@
 {
   "name": "mcp-rota",
+  "description": "Plugins públicos da ROTA para o Claude Code.",
   "owner": {
     "name": "ROTA"
   },
