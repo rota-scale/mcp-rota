@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/hero.svg" width="100%" alt="MCP ROTA v0.6.0: workflows, skills e régua de qualidade da ROTA para qualquer agente">
+  <img src="assets/hero.svg" width="100%" alt="MCP ROTA v0.6.3: workflows, skills e régua de qualidade da ROTA para qualquer agente">
 </p>
 
 # MCP ROTA
@@ -13,12 +13,12 @@ O MCP ROTA é um especialista em factories que monetizam creators e editores em 
 - **Dois harness ligados:** o de cada pessoa, em que a palavra dela vale na hora, e o multiplayer, em que só vira padrão para todos o que se repete entre pessoas diferentes, com consentimento e sem identificar ninguém.
 - **Três portas, um contrato:** a CLI `rota`, o servidor MCP e as skills leem os mesmos dados.
 
-## Estado em 23/12/2026
+## Estado em 24/12/2026
 
 | O quê | Como está |
 |---|---|
-| Servidor | versão 0.6.0, de 23/12/2026, no ar em `https://mcp.rotasaas.com/mcp` ([saúde](https://mcp.rotasaas.com/saude)) |
-| Banco | migrações em dia, conferidas pela página de saúde em 23/12/2026 |
+| Servidor | versão 0.6.3, de 23/12/2026, no ar em `https://mcp.rotasaas.com/mcp` ([saúde](https://mcp.rotasaas.com/saude)) |
+| Banco | migrações em dia, conferidas pela página de saúde em 24/12/2026 |
 | Canal da equipe | 22 ferramentas, com login |
 | Canal comercial | servidor próprio e fechado; ainda não abriu ao público |
 | Plugin `rota` | 0.4.0 |
@@ -72,8 +72,8 @@ As ferramentas de consulta são só leitura e vêm marcadas com `readOnlyHint` e
 | `rota_regua` | régua por área, filtrada por estado e etapa (`secao`), compacta e paginada |
 | `rota_rotear` | esforço e modelo sugeridos para uma mensagem ou tarefa, com o motivo e a fonte |
 | `rota_caso` | casos aprovados: veredito literal, o que funcionou e as etapas |
-| `rota_templates` · `rota_matriz` | templates de workflow e skill, e o que já tem prova por meio |
-| `rota_skills` | catálogo de skills resumido, ou o `SKILL.md` de uma |
+| `rota_templates` · `rota_matriz` | templates de workflow e skill, e o que já tem prova por meio. Desde a 0.6.2, `rota_templates` também lista as fichas de factory: receitas para ganhar com um formato, cada uma com níveis, conferência, medida e o estado calculado (hipótese, em teste ou validada) |
+| `rota_skills` | catálogo de skills resumido, ou o `SKILL.md` de uma. Desde a 0.6.1, com `nome` lista os arquivos de apoio da skill e, com `arquivo`, entrega o texto, para quem só tem o conector |
 | `rota_biblioteca` | motions aprovados, resumidos por padrão; o id traz a ficha inteira |
 | `rota_referencias` | imagens de referência: contagem por grupo, ou 30 por página com `tema` |
 | `rota_buscar` · `rota_prompt` | busca no acervo e prompts aprovados. No canal interno do time, uma pergunta inteira em `rota_buscar` devolve também o índice dos vereditos: as tags que a pergunta acende, vereditos e regras por palavra e tag, e o que os cerca a um passo (projeto, etapa, técnica, ferramenta). Desde 17/12/2026, com login de pessoa, a busca também acha por sentido (vetor da pergunta, junto da palavra e da tag); se a busca por sentido falhar, volta sozinha à busca por palavra |
@@ -81,9 +81,9 @@ As ferramentas de consulta são só leitura e vêm marcadas com `readOnlyHint` e
 
 `rota_veredito` grava o veredito literal e roda pelo conector para o time. Ficou fora do ar de 02 a 06/12/2026, porque a migração do banco não tinha sido aplicada, e voltou em 06/12/2026; hoje a página de saúde confere o banco e a migração roda no merge. O autor vem do login (nunca de um argumento), a linha entra numa caixa só de acréscimo, com limite por hora e sem duplicar a mesma frase no mesmo dia, e o veredito só vira regra depois da revisão diária. Desde a 0.4.0 aceita, opcionais, a etapa do trabalho ("animação" e "animation" valem como `motion`) e o tamanho da mostra, e a classificação do veredito roda depois da resposta. Quando uma sessão grava com o login de uma pessoa, o campo opcional `agente` registra qual agente escreveu o texto; `agente` nulo ou vazio conta como sem agente, e o autor continua vindo do login. Vem marcada como escrita não destrutiva (`readOnlyHint: false`, `destructiveHint: false`). Desde 20/12/2026, a etapa segue o vocabulário de etapas do time: o nome falado vira o nome canônico e, quando a etapa não existe, o erro sugere as parecidas; o limite por hora é contado por conta, na mesma transação da gravação. Assinante e token sem pessoa não veem nem executam a ferramenta.
 
-Desde a 0.6.0, `rota_inicio` e `rota_regua` trazem `sua_palavra`: o que a pessoa do login já disse sobre o pedido, primeiro o que trata do assunto e depois o mais recente. O projeto pode ser dito como a pessoa fala ("Projeto 001", "#001", "reel 016"). Pedido de legenda leva as regras de legenda, pedido de trilha as de trilha; `rota_regua` com uma seção que mora em outra área diz onde ela está. Argumento com nome errado volta com aviso e a lista do que a ferramenta aceita. O `rota_veredito` aceita `feedback` por item entregue (`ajudou:` ou `nao_ajudou:` com o id).
+Desde a 0.6.0, `rota_inicio` e `rota_regua` trazem `sua_palavra`: o que a pessoa do login já disse sobre o pedido, primeiro o que trata do assunto e depois o mais recente. O projeto pode ser dito como a pessoa fala ("Projeto 001", "#001", "reel 016"). Pedido de legenda leva as regras de legenda, pedido de trilha as de trilha; `rota_regua` com uma seção que mora em outra área diz onde ela está. Argumento com nome errado volta com aviso e a lista do que a ferramenta aceita. O `rota_veredito` aceita `feedback` por item entregue (`ajudou:` ou `nao_ajudou:` com o id). Desde a 0.6.2 aceita também o campo opcional `apoia`, com os ids das regras que o veredito reforça, sem mudar o estado delas; e a ficha de técnica preenchida com erro fica de fora, com aviso, sem derrubar o veredito.
 
-`rota_memoria` é a memória compartilhada no servidor: um fato durável gravado num computador é lido no outro. Escopo pessoal (padrão), projeto ou equipe; só quem gravou muda ou apaga; recusa segredo, e-mail e caminho de computador.
+`rota_memoria` é a memória compartilhada no servidor: um fato durável gravado num computador é lido no outro. Escopo pessoal (padrão), projeto ou equipe; só quem gravou muda ou apaga; recusa segredo, e-mail e caminho de computador. Desde a 0.6.3: validade opcional (o fato vencido sai do contrato e da busca, sem ser apagado); quem lê uma memória de projeto ou equipe pode marcar `vencida` ou `errada`, e o aviso aparece com o nome de quem marcou; cada versão guarda a origem declarada (pessoa, agente, ferramenta ou desconhecida); e a passagem de trabalho, em que uma sessão deixa objetivo, feito, falta e evidência e uma única sessão assume, pessoal por padrão e com validade de 14 dias. No `rota_inicio`, a memória longa demais é pulada e as seguintes entram.
 
 O canal interno do time tem mais seis ferramentas, que não aparecem para assinantes: consentimento de dados (só leitura), pacote e portão de prompt de imagem (não geram nada), pedido de geração pela Higgsfield (confere perfil, workspace, pessoa e custo, e não gera nem aprova), papers que sustentam a régua e as decisões, e `rota_tecnica`, o registro de técnicas com o que deu certo, o que evitar e a margem de acerto. Nenhuma delas gera mídia.
 
@@ -106,6 +106,9 @@ Enviado em 16/11/2026 como **MCP ROTA**, em revisão pela Anthropic. A ficha vai
 
 | Versão | Data | O que mudou |
 |---|---|---|
+| 0.6.3 | 23/12/2026 | memória compartilhada com validade, marcação de `vencida` ou `errada`, origem declarada e passagem de trabalho entre sessões; `rota instalar --cliente <c> --aplicar` prepara a pasta do projeto (ganchos, bloco de instruções e skills de memória), conferindo antes de gravar; depois de compactar, Claude Code e Codex recebem de volta os primeiros e os últimos pedidos da pessoa, lidos no próprio computador; memória longa não barra mais as seguintes no `rota_inicio`; medida local de uso da memória, só números e sem rede |
+| 0.6.2 | 23/12/2026 | `rota_veredito` ganha o campo opcional `apoia`, com as regras que o veredito reforça; ficha de técnica com erro não derruba mais o veredito; fichas de factory no `rota_templates`, com estado calculado (hipótese, em teste ou validada com 3 pessoas ou mais); o teste de fumaça de produção espera a migração do banco |
+| 0.6.1 | 23/12/2026 | gatilho de registro no fim da resposta no Claude Code e no Codex, com leitura local; ponte do perfil de cada pessoa para o padrão de todos, só com consentimento, lista fechada e 3 pessoas diferentes ou mais, valendo quando o servidor do assinante abrir; busca do índice corrigida, sem estourar o tempo; regra derrubada não trava a que a substitui; `rota_skills` entrega os arquivos de apoio da skill; sonda de hora em hora confere produção e abre aviso depois de duas falhas seguidas; argumento com nome errado volta com sugestão nos dois canais |
 | 0.6.0 | 23/12/2026 | o MCP ROTA passa a se apresentar como especialista em factories que monetizam creators e editores em massa; `rota_memoria`, memória compartilhada que vale em qualquer computador; `sua_palavra` em `rota_inicio` e `rota_regua`, com fila automática de triagem dos vereditos, sem leitura manual; o contrato traz as regras do que foi pedido; projeto dito como a pessoa fala; `rota_veredito` aceita `feedback` por item; argumento com nome ou tipo errado volta com aviso; canal comercial com servidor próprio e fechado, 6 ferramentas e lista de permissão |
 | sem número novo | 20/12/2026 | segurança do login: autorização, consentimento e token só atendem aplicativo da lista, quem sai da lista de contas não renova token, conta de fora volta para a página de entrada com mensagem fixa, e as páginas saem com CSP e HSTS; protocolo: `initialize` só devolve revisão suportada do MCP, resultados com `resultType` e cache declarado no `tools/list` (revisão 2026-07-28), lote JSON-RPC igual em todos os canais; `rota_veredito`: etapa pelo vocabulário do time, com sugestão no erro, e limite por hora contado por conta de forma atômica; a migração `008` do grafo está aplicada e a página de saúde confere |
 | sem número novo | 17/12/2026 | o ChatGPT entra na lista de aplicativos do login, pelo documento oficial dele e com o mesmo OAuth 2.1; quem entra continua sendo só conta da ROTA; no canal interno, `rota_buscar` acha por sentido além de palavra e tag; `rota_veredito` passa a considerar a área ao detectar reenvio, e a mesma frase no mesmo dia em áreas diferentes não é mais tratada como duplicada |
@@ -133,15 +136,16 @@ O acervo, as skills e a CLI ficam no repositório privado do time, `rota-scale/r
 
 ## O que está especificado, mas ainda não implementado
 
-Estado em 23/12/2026, depois da 0.6.0. Entraram no servidor a fila automática de triagem dos vereditos, a memória compartilhada, o `feedback` por item no `rota_veredito` e o contrato que escolhe as regras pelo pedido. Seguem fora do ar:
+Estado em 24/12/2026, depois da 0.6.3. Entraram no servidor a fila automática de triagem dos vereditos, a memória compartilhada, o `feedback` por item no `rota_veredito`, o contrato que escolhe as regras pelo pedido e, nas versões 0.6.1 a 0.6.3, o gatilho de registro, as fichas de factory e a memória com validade e passagem de trabalho. Seguem fora do ar:
 
 - **Canal comercial aberto ao público** (23/12/2026): o servidor do assinante existe, separado e fechado, com 6 ferramentas (`rota_inicio`, `rota_regua`, `rota_buscar`, `rota_templates`, `rota_skills`, `rota_rotear`) e só o que está na lista de permissão. O perfil de edição do primeiro uso (`rota_perfil`) está pronto no `rota-workflows` e ainda não foi ligado. Abrir é decisão da ROTA.
+- **Ponte do perfil para o padrão de todos** (0.6.1, 23/12/2026): o caminho está no código, mas só passa a valer quando o servidor do assinante abrir. O mínimo de 3 pessoas diferentes é ponto de partida, ainda não medido.
 
 - **Multiplayer, multissessão e RSI em produção** (ADR 0023, 16/12/2026): identidade por conta em qualquer cliente, conta em toda linha do servidor, livro no banco com a colheita no servidor e promoção com replay e volta. Na 0.6.0 entrou a parte da fila automática de triagem; o resto não foi implementado.
 - **`submit_feedback` por peça** (ADR 0023, item 10, 17/12/2026): no fechamento, junto do `rota_veredito`, a sessão diria por peça recebida se ela ajudou, não ajudou ou se faltou contexto. Na 0.6.0 o `rota_veredito` ganhou o campo `feedback`, por id do item; o fechamento por peça recebida ainda não existe.
 - **Propostas SQL `001` a `009`** do banco por conta, com teste de isolamento num Postgres descartável. Nenhuma foi aplicada em banco real.
 - **Markdown só como gatilho e contexto** ([ADR 0026](https://github.com/rota-scale/rota-workflows/blob/main/docs/adr/0026-markdown-gatilho-grafo-json.md) no `rota-workflows`, 19/12/2026): arquivos `.md` servem só como gatilho e contexto humano ou de skill; grafo, lint, schemas, evals, vereditos e tratamento de dados ficam em JSON e código executável. O `skills/procedimentos.json` e a migração `008` do grafo que colocam isso em prática já entraram no `rota-workflows` e, em 20/12/2026, a `008` está aplicada em produção ([PR #294](https://github.com/rota-scale/rota-workflows/pull/294)). Depois entraram também a idempotência do veredito local, o rastro tipado opcional (`correlacao`, `skill`, `skill_versao` e `commit`), o `pipefail` no smoke de produção e o registro do milestone futuro de escala em `regua/milestones.json` (`escala-eda-broker`, [PR #296](https://github.com/rota-scale/rota-workflows/pull/296)).
-- **Revisão diária na nuvem** (ADR 0027, parte 1, 19/12/2026): a revisão diária dos vereditos passaria a rodar por GitHub Actions, sem depender de um computador ligado, com o merge ainda feito por uma pessoa. O fluxo entrou no `rota-workflows`, mas ainda não teve rodada concluída.
+- **Revisão diária na nuvem** (ADR 0027, parte 1, 19/12/2026): a revisão diária dos vereditos passaria a rodar por GitHub Actions, sem depender de um computador ligado, com o merge ainda feito por uma pessoa. O fluxo entrou no `rota-workflows` e teve as primeiras rodadas concluídas em 23/12/2026.
 - **Contrato de início modular** (20/12/2026): o contrato passaria a levar em conta o perfil do projeto ao escolher as regras. Entrou na 0.6.0: o contrato traz o perfil lido do pedido e a chance de cada regra servir.
 
 Licença do plugin: MIT.
