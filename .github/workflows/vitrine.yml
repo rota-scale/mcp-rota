@@ -1,0 +1,51 @@
+name: Vitrine em dia
+
+# Uma vez por dia compara a versão no ar com a do vitrine.json.
+# Se diferir, abre uma única issue; quando voltar a bater, fecha a issue.
+on:
+  schedule:
+    - cron: '17 12 * * *'
+  workflow_dispatch:
+  pull_request:
+    paths: [vitrine.json, scripts/servidor.mjs, .github/workflows/vitrine.yml]
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: vitrine-${{ github.ref }}
+
+jobs:
+  comparar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Comparar com o servidor
+        id: comparar
+        run: |
+          codigo=0
+          resumo=$(node scripts/servidor.mjs) || codigo=$?
+          echo "$resumo" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "codigo=$codigo" >> "$GITHUB_OUTPUT"
+          echo "resumo=$resumo" >> "$GITHUB_OUTPUT"
+          if [ "$codigo" = 2 ]; then exit 1; fi
+      - name: Abrir ou fechar a issue
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          CODIGO: ${{ steps.comparar.outputs.codigo }}
+          RESUMO: ${{ steps.comparar.outputs.resumo }}
+        run: |
+          aberta=$(gh issue list --state open --label vitrine-atrasada --json number --jq '.[0].number // empty')
+          if [ "$CODIGO" = 0 ]; then
+            if [ -n "$aberta" ]; then gh issue close "$aberta" --comment "$RESUMO. Em dia de novo."; fi
+          elif [ -z "$aberta" ]; then
+            gh label create vitrine-atrasada --color D1FE17 --description "A versão no ar é diferente da vitrine" --force
+            gh issue create --title "Atualizar a vitrine para a versão no ar" --label vitrine-atrasada \
+              --body "$RESUMO. O passo a passo está em CONTRIBUTING.md, seção Atualizar a vitrine."
+          fi

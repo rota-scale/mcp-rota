@@ -1,0 +1,31 @@
+name: Conferência
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  conferir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Vitrine, links e conteúdo público
+        run: node scripts/vitrine.mjs
+      - name: Marketplace e plugins
+        run: |
+          npm install --global @anthropic-ai/claude-code@2.1.358
+          for alvo in . plugin plugin-esforco; do claude plugin validate "$alvo"; done
