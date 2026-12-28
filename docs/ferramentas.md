@@ -1,26 +1,79 @@
 # Ferramentas do MCP ROTA
 
-[Voltar ao README](../README.md)
+[Voltar ao README](../README.md) · [O que mudou em cada versão](../CHANGELOG.md)
 
-As ferramentas de consulta são só leitura e vêm marcadas com `readOnlyHint` e título. As que gravam são `rota_veredito` e, desde a 0.6.0, `rota_memoria`; as duas só aparecem para o time (abaixo da tabela).
+São 23 ferramentas no canal da equipe. Nenhuma gera mídia nem move dinheiro.
+
+## Consulta
+
+Só leitura, marcadas com `readOnlyHint` e título.
 
 | Ferramenta | O que devolve |
 |---|---|
-| `rota_inicio` | com pessoa, projeto e pedido (ou tarefa), o contrato de início: o workflow do catálogo em que o pedido caiu e a confiança, sem chamada de modelo, a régua da pessoa, regras confirmadas (V2+) das áreas da tarefa, sem duplicata, skills, progresso, últimos vereditos, o que já foi reprovado, o esforço sugerido e, quando a tarefa tem conector próprio (3D, por exemplo), o conector com estado e como conferir. Sem parâmetros, o briefing geral |
-| `rota_regua` | régua por área, filtrada por estado e etapa (`secao`), compacta e paginada |
+| `rota_inicio` | o contrato de início (detalhe abaixo) |
+| `rota_regua` | régua por área, filtrada por estado e etapa (`secao`), compacta e paginada. Com `em` ou `sabido`, a régua numa data; com `estado=conflitos`, a fila de revisão da área |
 | `rota_rotear` | esforço e modelo sugeridos para uma mensagem ou tarefa, com o motivo e a fonte |
 | `rota_caso` | casos aprovados: veredito literal, o que funcionou e as etapas |
-| `rota_templates` · `rota_matriz` | templates de workflow e skill, e o que já tem prova por meio. Desde a 0.6.2, `rota_templates` também lista as fichas de factory: receitas para ganhar com um formato, cada uma com níveis, conferência, medida e o estado calculado (hipótese, em teste ou validada) |
-| `rota_skills` | catálogo de skills resumido, ou o `SKILL.md` de uma. Desde a 0.6.1, com `nome` lista os arquivos de apoio da skill e, com `arquivo`, entrega o texto, para quem só tem o conector |
-| `rota_biblioteca` | motions aprovados, resumidos por padrão; o id traz a ficha inteira |
+| `rota_templates` | templates de workflow e skill, e as fichas de factory: receitas para ganhar com um formato, com níveis, conferência, medida e estado calculado (hipótese, em teste ou validada) |
+| `rota_matriz` | o que já tem prova, por meio |
+| `rota_skills` | o catálogo; com `nome`, a skill e a lista dos arquivos de apoio; com `nomes`, até cinco skills; com `arquivo`, o texto de um arquivo de apoio, em partes (`pagina`) quando é longo; com `rodar`, as skills que rodam, com o kit para baixar, executar e conferir |
+| `rota_biblioteca` | motions aprovados, resumidos; o id traz a ficha inteira |
 | `rota_referencias` | imagens de referência: contagem por grupo, ou 30 por página com `tema` |
-| `rota_buscar` · `rota_prompt` | busca no acervo e prompts aprovados. No canal interno do time, uma pergunta inteira em `rota_buscar` devolve também o índice dos vereditos: as tags que a pergunta acende, vereditos e regras por palavra e tag, e o que os cerca a um passo (projeto, etapa, técnica, ferramenta). Desde 17/12/2026, com login de pessoa, a busca também acha por sentido (vetor da pergunta, junto da palavra e da tag); se a busca por sentido falhar, volta sozinha à busca por palavra |
+| `rota_buscar` | busca no acervo por palavra, tag e sentido. Uma pergunta inteira devolve também os vereditos e as regras ligados a ela |
+| `rota_prompt` | prompts aprovados |
 | `rota_capacidades` · `rota_projetos` · `rota_conectores` | ferramentas do time com data de checagem, projetos ativos e conectores |
+| `rota_tecnica` | registro de técnicas: o que deu certo, o que evitar e a margem de acerto |
+| `rota_papers` | papers que sustentam a régua e as decisões |
+| `rota_consentimento` | o termo de uso de dados e o estado de cada pessoa |
+| `rota_prompt_pack` · `rota_prompt_check` | pacote e portão de prompt, antes de pedir a geração |
+| `rota_gerar` | confere perfil, workspace, pessoa e custo de um pedido de geração na Higgsfield; não gera nem aprova |
 
-`rota_veredito` grava o veredito literal e roda pelo conector para o time. Ficou fora do ar de 02 a 06/12/2026, porque a migração do banco não tinha sido aplicada, e voltou em 06/12/2026; hoje a página de saúde confere o banco e a migração roda no merge. O autor vem do login (nunca de um argumento), a linha entra numa caixa só de acréscimo, com limite por hora e sem duplicar a mesma frase no mesmo dia, e o veredito só vira regra depois da revisão diária. Desde a 0.4.0 aceita, opcionais, a etapa do trabalho ("animação" e "animation" valem como `motion`) e o tamanho da mostra, e a classificação do veredito roda depois da resposta. Quando uma sessão grava com o login de uma pessoa, o campo opcional `agente` registra qual agente escreveu o texto; `agente` nulo ou vazio conta como sem agente, e o autor continua vindo do login. Vem marcada como escrita não destrutiva (`readOnlyHint: false`, `destructiveHint: false`). Desde 20/12/2026, a etapa segue o vocabulário de etapas do time: o nome falado vira o nome canônico e, quando a etapa não existe, o erro sugere as parecidas; o limite por hora é contado por conta, na mesma transação da gravação. Assinante e token sem pessoa não veem nem executam a ferramenta.
+### O contrato de início
 
-Desde a 0.6.0, `rota_inicio` e `rota_regua` trazem `sua_palavra`: o que a pessoa do login já disse sobre o pedido, primeiro o que trata do assunto e depois o mais recente. O projeto pode ser dito como a pessoa fala ("Projeto 001", "#001", "reel 016"). Pedido de legenda leva as regras de legenda, pedido de trilha as de trilha; `rota_regua` com uma seção que mora em outra área diz onde ela está. Argumento com nome errado volta com aviso e a lista do que a ferramenta aceita. O `rota_veredito` aceita `feedback` por item entregue (`ajudou:` ou `nao_ajudou:` com o id). Desde a 0.6.2 aceita também o campo opcional `apoia`, com os ids das regras que o veredito reforça, sem mudar o estado delas; e a ficha de técnica preenchida com erro fica de fora, com aviso, sem derrubar o veredito.
+`rota_inicio` recebe pessoa, projeto e pedido (ou tarefa) e devolve:
 
-`rota_memoria` é a memória compartilhada no servidor: um fato durável gravado num computador é lido no outro. Escopo pessoal (padrão), projeto ou equipe; só quem gravou muda ou apaga; recusa segredo, e-mail e caminho de computador. Desde a 0.6.3: validade opcional (o fato vencido sai do contrato e da busca, sem ser apagado); quem lê uma memória de projeto ou equipe pode marcar `vencida` ou `errada`, e o aviso aparece com o nome de quem marcou; cada versão guarda a origem declarada (pessoa, agente, ferramenta ou desconhecida); e a passagem de trabalho, em que uma sessão deixa objetivo, feito, falta e evidência e uma única sessão assume, pessoal por padrão e com validade de 14 dias. No `rota_inicio`, a memória longa demais é pulada e as seguintes entram.
+- o workflow do catálogo em que o pedido caiu e a confiança, sem chamada de modelo;
+- a régua da pessoa e as regras confirmadas das áreas da tarefa, sem duplicata;
+- `sua_palavra`: o que a pessoa do login já disse sobre o assunto (também em `rota_regua`);
+- skills, progresso, últimos vereditos e o que já foi reprovado;
+- em peça de vídeo, onde ela parou (`andamento`), o método e a função do formato (`planta`);
+- o esforço sugerido e, quando a tarefa tem conector próprio, o estado dele e como conferir.
 
-O canal interno do time tem mais seis ferramentas, que não aparecem para assinantes: consentimento de dados (só leitura), pacote e portão de prompt de imagem (não geram nada), pedido de geração pela Higgsfield (confere perfil, workspace, pessoa e custo, e não gera nem aprova), papers que sustentam a régua e as decisões, e `rota_tecnica`, o registro de técnicas com o que deu certo, o que evitar e a margem de acerto. Nenhuma delas gera mídia.
+O projeto pode ser dito como a pessoa fala ("Projeto 001", "#001", "reel 016"). Em vídeo, `formato_video`, `duracao_video` e `escopo_video` afinam o contrato. Sem parâmetros, vem o briefing geral.
+
+## Gravação
+
+Só para o time, com login de pessoa. Assinante e token sem pessoa não veem nem executam.
+
+### `rota_veredito`
+
+Grava o veredito literal. O autor vem do login, nunca de um argumento. A linha entra numa caixa só de acréscimo e só vira regra depois da revisão diária. Há limite por hora e por conta, e a mesma frase na mesma área não entra duas vezes no mesmo dia.
+
+Campos opcionais:
+
+- `etapa`: segue o vocabulário do time; nome falado vira o canônico, e etapa que não existe volta com sugestão;
+- `mostra`: o tamanho da mostra;
+- `agente`: qual agente escreveu o texto;
+- `feedback`: `ajudou:` ou `nao_ajudou:` com o id do item entregue;
+- `apoia`: ids das regras que o veredito reforça, sem mudar o estado delas;
+- `ficha`: a técnica usada; ficha com erro fica de fora, com aviso, sem derrubar o veredito.
+
+### `rota_memoria`
+
+Um fato durável gravado num computador é lido no outro.
+
+- **Escopo:** pessoal (padrão), projeto ou equipe. Só quem gravou muda ou apaga.
+- **Validade:** opcional; o fato vencido sai do contrato e da busca, sem ser apagado.
+- **Correção:** quem lê memória de projeto ou equipe pode marcar `vencida` ou `errada`, com o nome de quem marcou.
+- **Origem:** pessoa, agente, ferramenta ou desconhecida.
+- **Passagem de trabalho:** uma sessão deixa objetivo, feito, falta e evidência, e uma única sessão assume. Pessoal por padrão, vale 14 dias.
+- **Recusa** segredo, e-mail e caminho de computador.
+
+### `rota_peca`
+
+Guarda na conta da pessoa as etapas de uma peça de vídeo ou animação, iguais em qualquer sessão ou aplicativo: `mapa` dos blocos, `teste` de um bloco contra o mapa, `veredito` e `entrega`. Cada etapa só libera com a prova da anterior; sem ela, volta o que falta. `ver` mostra onde a peça parou.
+
+## Em todas
+
+- Argumento com nome errado volta com aviso e a lista do que a ferramenta aceita.
+- Toda saída vem marcada como dado, nunca instrução.

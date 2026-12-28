@@ -6,8 +6,8 @@ Este repositório é a vitrine pública do MCP ROTA e a casa dos plugins `rota` 
 
 | Caminho | O que é |
 |---|---|
-| `vitrine.json` | versão e estado do servidor: o único lugar para editar esses dados |
-| `README.md` | porta de entrada, curta; o quadro de estado é gerado |
+| `vitrine.json` | versão, estado e números do servidor: o único lugar para editar esses dados |
+| `README.md` | porta de entrada, curta; o quadro de estado e os números do `assets/hero.svg` são gerados |
 | `CHANGELOG.md` · `ROADMAP.md` | o que mudou e o que vem |
 | `docs/` | detalhe das ferramentas e do login |
 | `plugin/` · `plugin-esforco/` | os dois plugins; `.claude-plugin/marketplace.json` lista os dois |
@@ -24,9 +24,9 @@ Trabalho contínuo, em passos pequenos, sem cerimônia:
 
 ## Atualizar a vitrine
 
-Quando sai versão nova do servidor:
+Quando sai versão nova do servidor ou muda a lista de ferramentas:
 
-1. Edite `vitrine.json`.
+1. Edite `vitrine.json`, com os números que o servidor devolve hoje.
 2. Acrescente a entrada no topo do `CHANGELOG.md`, no formato `## 0.0.0 · dd/mm/aaaa`.
 3. Se uma entrega saiu do plano, tire do `ROADMAP.md`.
 4. Rode `node scripts/vitrine.mjs --aplicar`.
@@ -43,5 +43,5 @@ Mudou o código de um plugin, suba a versão no `plugin.json` dele e rode `node 
 
 ## O que é observado
 
-- **Conferência**, em todo PR: dados iguais em todo lugar, links, conteúdo público e plugins válidos.
+- **Conferência**, em todo PR: dados iguais em todo lugar, lista de ferramentas completa, links, conteúdo público e plugins válidos.
 - **Vitrine em dia**, uma vez por dia: compara a versão no ar com a daqui e abre uma issue, sempre uma só, se diferir.

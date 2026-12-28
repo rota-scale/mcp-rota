@@ -28,6 +28,9 @@ const alvos = [
   ['README.md', /(alt="MCP ROTA v)[\d.]+/, `$1${v.versao}`],
   ['assets/hero.svg', /(aria-label="MCP ROTA )[\d.]+/, `$1${v.versao}`],
   ['assets/hero.svg', /(>v)[\d.]+(<\/text>)/, `$1${v.versao}$2`],
+  ...Object.entries(v.acervo).map(([nome, n]) =>
+    ['assets/hero.svg', new RegExp(`(>)\\d+(</text><text [^>]*>${nome}</text>)`), `$1${n}$2`]),
+  ['docs/ferramentas.md', /(São )\d+( ferramentas no canal da equipe)/, `$1${v.ferramentas_equipe}$2`],
 ]
 const aplicar = process.argv.includes('--aplicar')
 for (const [arquivo, trecho, novo] of alvos) {
@@ -36,7 +39,8 @@ for (const [arquivo, trecho, novo] of alvos) {
     erros.push(`${arquivo}: não achei o trecho ${trecho}`)
     continue
   }
-  const depois = antes.replace(trecho, novo)
+  // A função evita que "$1" seguido de um número seja lido como outro grupo.
+  const depois = antes.replace(trecho, (...grupos) => novo.replace(/\$(\d)/g, (_, i) => grupos[i]))
   if (antes === depois) continue
   if (aplicar) writeFileSync(join(raiz, arquivo), depois)
   else erros.push(`${arquivo}: diferente do vitrine.json. Rode: node scripts/vitrine.mjs --aplicar`)
@@ -45,6 +49,10 @@ for (const [arquivo, trecho, novo] of alvos) {
 const topo = ler('CHANGELOG.md').match(/^## (\d+\.\d+\.\d+) · (\S+)$/m)
 if (topo?.[1] !== v.versao || topo?.[2] !== v.data_versao) {
   erros.push(`CHANGELOG.md: a versão mais nova é ${topo?.[1]} de ${topo?.[2]}, e o vitrine.json diz ${v.versao} de ${v.data_versao}`)
+}
+const citadas = new Set(ler('docs/ferramentas.md').match(/\brota_[a-z_]+/g))
+if (citadas.size !== v.ferramentas_equipe) {
+  erros.push(`docs/ferramentas.md: cita ${citadas.size} ferramentas, e o vitrine.json diz ${v.ferramentas_equipe}`)
 }
 for (const p of plugins) {
   if (p.name !== p.manifesto.name) erros.push(`${p.source}: o marketplace chama de ${p.name}, o plugin.json de ${p.manifesto.name}`)

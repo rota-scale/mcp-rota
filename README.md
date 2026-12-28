@@ -14,7 +14,7 @@ O MCP ROTA é um especialista em factories que monetizam creators e editores em 
 - **Contrato de início:** cada sessão começa com as regras que valem para aquele projeto e tarefa, em cerca de 3 mil tokens, sem reler arquivos.
 - **Régua com origem:** toda regra traz um nível de verificabilidade. V3 é veredito literal, V2 é medida. Regra viva é padrão observado, não lei.
 - **Casos reais:** só entra o que foi aprovado, com a frase literal de quem aprovou.
-- **Esforço por tarefa:** uma tabela de roteamento diz quanto raciocínio cada tipo de trabalho pede. Piso médio; código começa em médio e sobe só quando falha; trabalho criativo de régua alta e risco (segurança, apagar, dinheiro, produção) ficam em high. Tema citado sem pedido de trabalho não sobe o esforço.
+- **Esforço por tarefa:** uma tabela de roteamento diz quanto raciocínio cada tipo de trabalho pede, do piso médio para cima.
 - **Dois harness ligados:** o de cada pessoa, em que a palavra dela vale na hora, e o multiplayer, em que só vira padrão para todos o que se repete entre pessoas diferentes, com consentimento e sem identificar ninguém.
 - **Três portas, um contrato:** a CLI `rota`, o servidor MCP e as skills leem os mesmos dados.
 
@@ -25,10 +25,10 @@ O MCP ROTA é um especialista em factories que monetizam creators e editores em 
 | O quê | Como está |
 |---|---|
 | Servidor | versão 0.6.3, de 23/12/2026, no ar em `https://mcp.rotasaas.com/mcp` ([saúde](https://mcp.rotasaas.com/saude)) |
-| Última conferência | 24/12/2026, pela página de saúde |
-| Canal da equipe | 22 ferramentas, com login |
+| Última conferência | 28/12/2026, pela página de saúde |
+| Canal da equipe | 23 ferramentas, com login |
 | Plugin `rota` | 0.4.0 |
-| Plugin `rota-esforco` | 0.1.6 |
+| Plugin `rota-esforco` | 0.1.7 |
 | Diretório de conectores do Claude | enviado em 16/11/2026, em revisão; o login continua restrito ao time da ROTA |
 
 <!-- estado:fim -->
@@ -45,7 +45,7 @@ No Claude Code:
 claude mcp add --transport http rota https://mcp.rotasaas.com/mcp
 ```
 
-No Codex (desde 12/12/2026):
+No Codex:
 
 ```
 codex mcp add rota --url https://mcp.rotasaas.com/mcp
@@ -68,7 +68,7 @@ O plugin `rota-esforco` escolhe sozinho o esforço de raciocínio de cada mensag
 /plugin install rota-esforco --marketplace rota-scale/mcp-rota
 ```
 
-O MCP ROTA, com a tabela completa e os workflows, abre só para quem tem acesso à conta da ROTA. Detalhes em [`plugin-esforco/README.md`](plugin-esforco/README.md).
+Como ele decide, os comandos e o que fica no seu computador: [`plugin-esforco/README.md`](plugin-esforco/README.md).
 
 ## Ferramentas
 
@@ -78,9 +78,9 @@ O MCP ROTA, com a tabela completa e os workflows, abre só para quem tem acesso 
 | Consultar regra, caso e referência | `rota_regua` · `rota_caso` · `rota_buscar` · `rota_biblioteca` · `rota_referencias` · `rota_prompt` |
 | Escolher processo e esforço | `rota_rotear` · `rota_templates` · `rota_skills` · `rota_matriz` |
 | Ver o que o time tem | `rota_capacidades` · `rota_projetos` · `rota_conectores` |
-| Gravar (só para o time) | `rota_veredito` · `rota_memoria` |
+| Gravar (só para o time) | `rota_veredito` · `rota_memoria` · `rota_peca` |
 
-O que cada uma devolve, os campos e as ferramentas do canal interno estão em [Ferramentas](docs/ferramentas.md).
+As mais usadas estão acima. A lista completa, com o que cada uma devolve, está em [Ferramentas](docs/ferramentas.md).
 
 ## Documentação
 

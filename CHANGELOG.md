@@ -2,6 +2,13 @@
 
 O que mudou no servidor do MCP ROTA, da mais nova para a mais antiga. Entrada "sem número novo" é mudança que entrou no ar sem trocar a versão. A versão de cada plugin fica no `plugin.json` dele.
 
+## Sem número novo · 27/12/2026
+
+- `rota_peca`: as etapas de uma peça de vídeo (mapa, teste, veredito e entrega) ficam no servidor, e outra sessão retoma de onde parou
+- `rota_inicio` traz o andamento da peça, o método e a função do formato, e aceita formato, duração e escopo do vídeo
+- `rota_skills` entrega até cinco skills numa chamada, arquivo longo em partes e, para as skills que rodam, o kit para baixar, executar e conferir
+- `rota_regua` mostra a régua numa data e a fila de conflitos, e ganha as áreas `3d` e `vfx`
+
 ## 0.6.3 · 23/12/2026
 
 - Memória compartilhada com validade, marcação de `vencida` ou `errada`, origem declarada e passagem de trabalho entre sessões
