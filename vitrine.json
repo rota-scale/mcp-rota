@@ -1,0 +1,15 @@
+{
+  "versao": "0.6.3",
+  "data_versao": "23/12/2026",
+  "conferido_em": "28/12/2026",
+  "ferramentas_equipe": 23,
+  "acervo": {
+    "templates": 20,
+    "skills da casa": 55,
+    "regras confirmadas": 403,
+    "casos reais aprovados": 22,
+    "motions aprovados": 17,
+    "conectores ativos": 18
+  },
+  "diretorio_claude": "enviado em 16/11/2026, em revisão; o login continua restrito ao time da ROTA"
+}

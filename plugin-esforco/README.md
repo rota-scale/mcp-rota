@@ -21,12 +21,14 @@ O mod decide **a cada mensagem que você envia**, e esse esforço vale para todo
 
 O texto das suas mensagens fica na sua máquina. O modelo da conversa nunca é trocado: trocar reescreve o cache e custa mais do que economiza.
 
+Vale no Opus e no Sonnet 5.5 e 5.6, em que o esforço pode mudar no meio da conversa sem perder o cache. Nos outros modelos, vale o esforço do app.
+
 ## A faixa
 
 Um fundo de Game Boy muda com o gasto: lima calmo, âmbar (atenção) e vermelho em disparada.
 
 - **Esforço Alto** (lima): o turno está rodando com esse esforço. Parado, vira **Último esforço**, em cinza: é o do último turno, não uma decisão nova.
-- **Último turno Atenção · turno caro:** o turno que acabou pesou mais de 2,5x o seu normal. Turno longo de trabalho pesa assim; só é desperdício se o contexto passar de 85% (vermelho) ou o Jev confirmar.
+- **Último turno Atenção · turno caro:** o turno que acabou pesou mais de 2,5x o seu normal. Turno longo de trabalho pesa assim; só é desperdício com o contexto em 85% ou mais (vermelho) ou o Jev confirmar.
 - O limite do seu plano aparece à parte, como aviso de orçamento.
 - **Eficiência:** `/rota-esforco eficiencia` mostra o custo por acerto de cada nível, com os dados só no seu computador, e só recomenda com 12 turnos por nível.
 

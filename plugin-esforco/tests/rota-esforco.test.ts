@@ -1,6 +1,6 @@
 import { expect, test } from 'claude-code/testing'
 
-import { alertaLimite, classificar, continuacao, temTrabalho, estadoParaJev, limitado, medianaDe, nivelPedido, relatorioEficiencia, retrabalho, seloDoGasto, semAcento, subirUm } from '../hooks/register'
+import { alertaLimite, cacheSeguro, classificar, continuacao, temTrabalho, estadoParaJev, limitado, medianaDe, nivelPedido, relatorioEficiencia, retrabalho, seloDoGasto, semAcento, subirUm } from '../hooks/register'
 
 const TABELA = {
   verbos_de_trabalho: '\\b(faz|cria|edita|estuda|ajusta)\\b',
@@ -27,6 +27,11 @@ test('nível pedido na mensagem vale, em português e em inglês', async () => {
   expect(nivelPedido('Acho que deveria ta medium')).toBe('medium')
   expect(nivelPedido('coloca em alto')).toBe('high')
   expect(nivelPedido('ajusta o motion')).toBe(undefined)
+})
+
+test('só mexe no esforço nos modelos em que isso não reescreve o cache', async () => {
+  for (const id of ['claude-opus-5-5', 'claude-sonnet-5-5', 'claude-opus-5-6', 'claude-sonnet-5-6[1m]']) expect(cacheSeguro(id)).toBe(true)
+  for (const id of ['claude-opus-5', 'claude-opus-4-8', 'claude-sonnet-5', 'claude-opus-5-60']) expect(cacheSeguro(id)).toBe(false)
 })
 
 test('continuação curta e tabela por texto sem acento', async () => {

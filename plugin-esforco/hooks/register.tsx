@@ -40,7 +40,7 @@ export function limitado(e: Esforco, piso: Esforco, teto: Esforco): Esforco {
   return ESFORCOS[Math.max(idx(piso), Math.min(idx(teto), idx(e)))] ?? piso
 }
 // Só nos modelos em que trocar o esforço não reescreve o cache (mesma regra do effortless).
-export const cacheSeguro = (id: string) => /(opus|sonnet)-5-5/.test(id)
+export const cacheSeguro = (id: string) => /(opus|sonnet)-5-[56](?!\d)/.test(id)
 export const semAcento = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
 
 /** "ok", "sim", "pode", "segue": até duas palavras e doze caracteres. */
@@ -49,20 +49,16 @@ export function continuacao(texto: string): boolean {
   return t.length > 0 && t.length <= 12 && t.split(/\s+/).length <= 2
 }
 
+const NIVEL: Record<string, Esforco> = { baixo: 'low', medio: 'medium', alto: 'high', 'muito alto': 'xhigh', maximo: 'max', low: 'low', medium: 'medium', high: 'high', xhigh: 'xhigh', max: 'max' }
+
 /** O nível dito na mensagem ("esforço máximo", "effort high", "pensa com calma"). */
 export function nivelPedido(texto: string): Esforco | undefined {
   const t = semAcento(texto)
   const m = /\b(?:esforco|effort)\s*[:=]?\s*(baixo|medio|alto|muito alto|maximo|low|medium|high|xhigh|max)\b/.exec(t)
-  if (m) {
-    const mapa: Record<string, Esforco> = { baixo: 'low', medio: 'medium', alto: 'high', 'muito alto': 'xhigh', maximo: 'max', low: 'low', medium: 'medium', high: 'high', xhigh: 'xhigh', max: 'max' }
-    return m[1] ? mapa[m[1]] : undefined
-  }
+  if (m?.[1]) return NIVEL[m[1]]
   // "deveria estar medio", "coloca em alto", "volta para medium": a pessoa diz o nível que quer.
   const quer = /\b(?:deveria|devia|queria|coloca|bota|usa|muda|volta|deixa)\s+(?:de\s+)?(?:ser|ta|estar|em|pra|para|no|na)?\s*(baixo|medio|medium|alto|high|muito alto|xhigh|maximo|max)\b/.exec(t)
-  if (quer?.[1]) {
-    const nivel: Record<string, Esforco> = { baixo: 'low', medio: 'medium', medium: 'medium', alto: 'high', high: 'high', 'muito alto': 'xhigh', xhigh: 'xhigh', maximo: 'max', max: 'max' }
-    return nivel[quer[1]]
-  }
+  if (quer?.[1]) return NIVEL[quer[1]]
   if (/\b(ultrathink|pensa (muito|bem|com calma)|capricha|seja minucios[oa])\b/.test(t)) return 'xhigh'
   return undefined
 }
@@ -116,7 +112,7 @@ export function relatorioEficiencia(razao: Razao[], rotulo: (e: Esforco) => stri
   ].join('\n')
 }
 
-/** A categoria da tabela pelo texto, ou nada. */
+/** A mensagem pede trabalho (cria, faz, edita), pela lista de verbos da tabela. */
 export function temTrabalho(texto: string, t: Tabela): boolean {
   if (!t.verbos_de_trabalho) return true // tabela sem a lista: não bloqueia nada
   try {
@@ -302,12 +298,12 @@ async function perguntarJev($: EngineInterface, key: string, estado: ReturnType<
   }
 }
 
-/** Fecha o turno: compara o peso dele com o seu normal (mediana dos turnos guardados, entre sessões) e guarda. */
 export function medianaDe(v: number[]): number {
   const o = [...v].sort((a, b) => a - b)
   return o.length ? (o.length % 2 ? o[(o.length - 1) / 2] ?? 0 : ((o[o.length / 2 - 1] ?? 0) + (o[o.length / 2] ?? 0)) / 2) : 0
 }
 type Hist = { p: number; c: string | null }
+/** Fecha o turno: compara o peso dele com o seu normal (mediana dos turnos guardados, entre sessões) e guarda. */
 async function fecharTurno($: EngineInterface) {
   const g = await read($, gasto)
   if (!g || g.turnoPeso <= 0) return
@@ -429,7 +425,7 @@ export const register: Register = on => {
       $.ui.invalidate('ui.render')
       return { text: arg === 'teste' ? 'Teste do fundo ligado: 3 faixas acima da caixa do chat. Mande um print. /rota-esforco teste off fecha.' : 'Teste do fundo fechado.' }
     }
-    if (arg === 'eficiencia' || arg === 'eficiência') {
+    if (arg === 'eficiencia') {
       const razao = ((await $.store.get('razao').catch(() => [])) as Razao[] | undefined) ?? []
       return { text: relatorioEficiencia(razao, x => ROTULO[x] ?? x) }
     }
