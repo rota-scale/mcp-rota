@@ -19,7 +19,7 @@ Só leitura, marcadas com `readOnlyHint` e título.
 | `rota_skills` | o catálogo; com `nome`, a skill e a lista dos arquivos de apoio; com `nomes`, até cinco skills; com `arquivo`, o texto de um arquivo de apoio, em partes (`pagina`) quando é longo; com `rodar`, as skills que rodam, com o kit para baixar, executar e conferir |
 | `rota_biblioteca` | motions aprovados, resumidos; o id traz a ficha inteira |
 | `rota_referencias` | imagens de referência: contagem por grupo, ou 30 por página com `tema` |
-| `rota_buscar` | busca no acervo por palavra, tag e sentido. Uma pergunta inteira devolve também os vereditos e as regras ligados a ela |
+| `rota_buscar` | busca no acervo por palavra, tag e sentido. Uma pergunta inteira devolve também os vereditos e as regras ligados a ela. Com login, traz ainda o veredito recente da própria pessoa |
 | `rota_prompt` | prompts aprovados |
 | `rota_capacidades` · `rota_projetos` · `rota_conectores` | ferramentas do time com data de checagem, projetos ativos e conectores |
 | `rota_creditos` | créditos da semana de quem entrou com login: quanto usou, quanto resta, onde gastou e como gastar menos. Só mede, não bloqueia |
@@ -36,7 +36,7 @@ Só leitura, marcadas com `readOnlyHint` e título.
 - o workflow do catálogo em que o pedido caiu e a confiança, sem chamada de modelo;
 - a régua da pessoa e as regras confirmadas das áreas da tarefa, sem duplicata;
 - `sua_palavra`: o que a pessoa do login já disse sobre o assunto (também em `rota_regua`);
-- skills, progresso, últimos vereditos e o que já foi reprovado;
+- skills escolhidas pelo pedido, progresso, últimos vereditos, o que já foi reprovado e o que segue em aberto;
 - em peça de vídeo, onde ela parou (`andamento`), o método e a função do formato (`planta`);
 - o esforço sugerido e, quando a tarefa tem conector próprio, o estado dele e como conferir.
 
@@ -56,8 +56,9 @@ Campos opcionais:
 - `mostra`: o tamanho da mostra;
 - `agente`: qual agente escreveu o texto;
 - `feedback`: `ajudou:` ou `nao_ajudou:` com o id do item entregue;
-- `apoia`: ids das regras que o veredito reforça, sem mudar o estado delas;
-- `ficha`: a técnica usada; ficha com erro fica de fora, com aviso, sem derrubar o veredito.
+- `outras_areas`: até três áreas além da principal, para a lição aparecer em todas;
+- `apoia`: ids das regras que o veredito reforça, sem mudar o estado delas. Depois de gravar, o servidor mostra regras próximas, e repetir a chamada com `apoia` faz a ligação;
+- `ficha`: a técnica usada; ficha com erro fica de fora, com aviso, sem derrubar o veredito. Repetir a frase com a ficha certa, no mesmo dia, acrescenta só a ficha.
 
 ### `rota_memoria`
 
