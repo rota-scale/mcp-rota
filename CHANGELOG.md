@@ -2,16 +2,16 @@
 
 O que mudou no servidor do MCP ROTA, da mais nova para a mais antiga. Entrada "sem número novo" é mudança que entrou no ar sem trocar a versão. A versão de cada plugin fica no `plugin.json` dele.
 
-## Sem número novo · 28/12/2026
-
-- `rota_creditos`: cada pessoa do time vê o próprio uso da semana e como gastar menos. Só mede, não bloqueia
-
-## Sem número novo · 27/12/2026
+## 0.7.0 · 29/12/2026
 
 - `rota_peca`: as etapas de uma peça de vídeo (mapa, teste, veredito e entrega) ficam no servidor, e outra sessão retoma de onde parou
-- `rota_inicio` traz o andamento da peça, o método e a função do formato, e aceita formato, duração e escopo do vídeo
 - `rota_skills` entrega até cinco skills numa chamada, arquivo longo em partes e, para as skills que rodam, o kit para baixar, executar e conferir
+- `rota_inicio` escolhe as skills pelo pedido, lembra o que a pessoa reprovou e segue em aberto, e traz o andamento da peça, o método e a função do formato. Aceita formato, duração e escopo do vídeo
+- `rota_veredito` aceita mais de uma área, mostra as regras próximas para ligar o veredito a elas e deixa corrigir a ficha da técnica sem repetir o veredito
+- `rota_buscar` traz também o veredito recente da própria pessoa
 - `rota_regua` mostra a régua numa data e a fila de conflitos, e ganha as áreas `3d` e `vfx`
+- `rota_creditos`: cada pessoa do time vê o próprio uso da semana e como gastar menos. Só mede, não bloqueia
+- A página de privacidade explica o que a OpenAI e o Jev recebem
 
 ## 0.6.3 · 23/12/2026
 

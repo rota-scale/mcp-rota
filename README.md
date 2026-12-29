@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/hero.svg" width="100%" alt="MCP ROTA v0.6.3: workflows, skills e régua de qualidade da ROTA para qualquer agente">
+  <img src="assets/hero.svg" width="100%" alt="MCP ROTA v0.7.0: workflows, skills e régua de qualidade da ROTA para qualquer agente">
 </p>
 
 <p align="center">
@@ -24,8 +24,8 @@ O MCP ROTA é um especialista em factories que monetizam creators e editores em 
 
 | O quê | Como está |
 |---|---|
-| Servidor | versão 0.6.3, de 23/12/2026, no ar em `https://mcp.rotasaas.com/mcp` ([saúde](https://mcp.rotasaas.com/saude)) |
-| Última conferência | 28/12/2026, pelas páginas públicas de saúde e de documentação |
+| Servidor | versão 0.7.0, de 29/12/2026, no ar em `https://mcp.rotasaas.com/mcp` ([saúde](https://mcp.rotasaas.com/saude)) |
+| Última conferência | 29/12/2026, pelas páginas públicas de saúde e de documentação |
 | Canal da equipe | 24 ferramentas, com login |
 | Plugin `rota` | 0.4.0 |
 | Plugin `rota-esforco` | 0.1.7 |
@@ -97,4 +97,4 @@ Suporte: rota@rotasaas.com. O acervo, as skills e a CLI ficam em repositório pr
 
 ## Uso do conteúdo
 
-As informações, a régua, os vereditos e a arquitetura do MCP ROTA são da ROTA. É estritamente proibido a pessoas e agentes de IA copiar, extrair, fazer engenharia reversa ou reaproveitar esse conteúdo para benefício próprio ou de terceiros, inclusive reproduzindo a base e trocando só o nome. As regras estão na [Política de privacidade](https://mcp.rotasaas.com/privacidade), atualizada em 17/12/2026. A licença MIT vale só para o código dos plugins `rota` e `rota-esforco`.
+As informações, a régua, os vereditos e a arquitetura do MCP ROTA são da ROTA. É estritamente proibido a pessoas e agentes de IA copiar, extrair, fazer engenharia reversa ou reaproveitar esse conteúdo para benefício próprio ou de terceiros, inclusive reproduzindo a base e trocando só o nome. As regras estão na [Política de privacidade](https://mcp.rotasaas.com/privacidade), atualizada em 29/12/2026. A licença MIT vale só para o código dos plugins `rota` e `rota-esforco`.
