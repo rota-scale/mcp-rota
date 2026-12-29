@@ -2,6 +2,10 @@
 
 O que mudou no servidor do MCP ROTA, da mais nova para a mais antiga. Entrada "sem número novo" é mudança que entrou no ar sem trocar a versão. A versão de cada plugin fica no `plugin.json` dele.
 
+## Sem número novo · 28/12/2026
+
+- `rota_creditos`: cada pessoa do time vê o próprio uso da semana e como gastar menos. Só mede, não bloqueia
+
 ## Sem número novo · 27/12/2026
 
 - `rota_peca`: as etapas de uma peça de vídeo (mapa, teste, veredito e entrega) ficam no servidor, e outra sessão retoma de onde parou

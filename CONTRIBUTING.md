@@ -44,4 +44,4 @@ Mudou o código de um plugin, suba a versão no `plugin.json` dele e rode `node 
 ## O que é observado
 
 - **Conferência**, em todo PR: dados iguais em todo lugar, lista de ferramentas completa, links, conteúdo público e plugins válidos.
-- **Vitrine em dia**, uma vez por dia: compara a versão no ar com a daqui e abre uma issue, sempre uma só, se diferir.
+- **Vitrine em dia**, uma vez por dia: compara a versão e o número de ferramentas no ar com os daqui e abre uma issue, sempre uma só, se diferir.

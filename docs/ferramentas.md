@@ -2,7 +2,7 @@
 
 [Voltar ao README](../README.md) · [O que mudou em cada versão](../CHANGELOG.md)
 
-São 23 ferramentas no canal da equipe. Nenhuma gera mídia nem move dinheiro.
+São 24 ferramentas no canal da equipe. Nenhuma gera mídia nem move dinheiro.
 
 ## Consulta
 
@@ -22,6 +22,7 @@ Só leitura, marcadas com `readOnlyHint` e título.
 | `rota_buscar` | busca no acervo por palavra, tag e sentido. Uma pergunta inteira devolve também os vereditos e as regras ligados a ela |
 | `rota_prompt` | prompts aprovados |
 | `rota_capacidades` · `rota_projetos` · `rota_conectores` | ferramentas do time com data de checagem, projetos ativos e conectores |
+| `rota_creditos` | créditos da semana de quem entrou com login: quanto usou, quanto resta, onde gastou e como gastar menos. Só mede, não bloqueia |
 | `rota_tecnica` | registro de técnicas: o que deu certo, o que evitar e a margem de acerto |
 | `rota_papers` | papers que sustentam a régua e as decisões |
 | `rota_consentimento` | o termo de uso de dados e o estado de cada pessoa |

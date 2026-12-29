@@ -17,7 +17,7 @@ const plugins = lojas.map(p => ({ ...p, manifesto: json(join(p.source, '.claude-
 const estado = `| O quê | Como está |
 |---|---|
 | Servidor | versão ${v.versao}, de ${v.data_versao}, no ar em \`https://mcp.rotasaas.com/mcp\` ([saúde](https://mcp.rotasaas.com/saude)) |
-| Última conferência | ${v.conferido_em}, pela página de saúde |
+| Última conferência | ${v.conferido_em}, pelas páginas públicas de saúde e de documentação |
 | Canal da equipe | ${v.ferramentas_equipe} ferramentas, com login |
 ${plugins.map(p => `| Plugin \`${p.name}\` | ${p.manifesto.version} |`).join('\n')}
 | Diretório de conectores do Claude | ${v.diretorio_claude} |`
