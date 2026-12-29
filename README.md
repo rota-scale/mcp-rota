@@ -25,7 +25,7 @@ O MCP ROTA é um especialista em factories que monetizam creators e editores em 
 | O quê | Como está |
 |---|---|
 | Servidor | versão 0.6.3, de 23/12/2026, no ar em `https://mcp.rotasaas.com/mcp` ([saúde](https://mcp.rotasaas.com/saude)) |
-| Última conferência | 28/12/2026, pela página de saúde |
+| Última conferência | 28/12/2026, pelas páginas públicas de saúde e de documentação |
 | Canal da equipe | 24 ferramentas, com login |
 | Plugin `rota` | 0.4.0 |
 | Plugin `rota-esforco` | 0.1.7 |
