@@ -11,7 +11,7 @@
 
 O MCP ROTA é um especialista em factories que monetizam creators e editores em massa: valida formatos, do vídeo curto ao longo, e ajusta complexidade e acabamento à expertise de quem usa. Ele reúne os workflows, as skills e a régua de qualidade da [ROTA](https://rotasaas.com) num contrato só, que Claude, Codex e qualquer agente MCP conseguem ler.
 
-- **Contrato de início:** cada sessão começa com as regras que valem para aquele projeto e tarefa, em cerca de 3 mil tokens, sem reler arquivos.
+- **Contrato de início:** cada sessão começa com as regras que valem para aquele projeto e tarefa, sem reler arquivos.
 - **Régua com origem:** toda regra traz um nível de verificabilidade. V3 é veredito literal, V2 é medida. Regra viva é padrão observado, não lei.
 - **Casos reais:** só entra o que foi aprovado, com a frase literal de quem aprovou.
 - **Esforço por tarefa:** uma tabela de roteamento diz quanto raciocínio cada tipo de trabalho pede, do piso médio para cima.
@@ -26,7 +26,7 @@ O MCP ROTA é um especialista em factories que monetizam creators e editores em 
 |---|---|
 | Servidor | versão 0.6.3, de 23/12/2026, no ar em `https://mcp.rotasaas.com/mcp` ([saúde](https://mcp.rotasaas.com/saude)) |
 | Última conferência | 28/12/2026, pela página de saúde |
-| Canal da equipe | 23 ferramentas, com login |
+| Canal da equipe | 24 ferramentas, com login |
 | Plugin `rota` | 0.4.0 |
 | Plugin `rota-esforco` | 0.1.7 |
 | Diretório de conectores do Claude | enviado em 16/11/2026, em revisão; o login continua restrito ao time da ROTA |
@@ -77,7 +77,7 @@ Como ele decide, os comandos e o que fica no seu computador: [`plugin-esforco/RE
 | Começar a sessão | `rota_inicio` |
 | Consultar regra, caso e referência | `rota_regua` · `rota_caso` · `rota_buscar` · `rota_biblioteca` · `rota_referencias` · `rota_prompt` |
 | Escolher processo e esforço | `rota_rotear` · `rota_templates` · `rota_skills` · `rota_matriz` |
-| Ver o que o time tem | `rota_capacidades` · `rota_projetos` · `rota_conectores` |
+| Ver o que o time tem e quanto usou | `rota_capacidades` · `rota_projetos` · `rota_conectores` · `rota_creditos` |
 | Gravar (só para o time) | `rota_veredito` · `rota_memoria` · `rota_peca` |
 
 As mais usadas estão acima. A lista completa, com o que cada uma devolve, está em [Ferramentas](docs/ferramentas.md).
